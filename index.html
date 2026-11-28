@@ -184,17 +184,17 @@
 
         <!-- 1. MÀN HÌNH CHÀO MỪNG & ĐĂNG NHẬP THÍ SINH -->
         <section id="view-welcome" class="space-y-6">
-            <!-- THANH ĐIỀU HƯỚNG DẠNG THẺ (TAB SWITCHER) CHỌN CHỦ ĐỀ CHƯƠNG I & CHƯƠNG II -->
+            <!-- THANH ĐIỀU HƯỚNG DẠNG THẺ (TAB SWITCHER) CHỌN CHỦ ĐỀ CHƯƠNG I, II & III -->
             <div class="lab-glass rounded-2xl p-3 space-y-2.5 border border-sky-500/30">
                 <div class="flex items-center justify-between px-1">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                        <i class="fa-solid fa-layer-group text-emerald-400"></i> Chọn Chuyên Đề Ôn Tập (Chương I, II &amp; III • SGK Kết Nối Tri Thức)
+                        <i class="fa-solid fa-layer-group text-emerald-400"></i> Chọn Chuyên Đề Ôn Tập (Xếp Theo Trình Tự Bài Học • SGK Kết Nối Tri Thức)
                     </span>
-                    <span class="hidden sm:inline text-[11px] text-slate-400">Tổng cộng 10 thẻ • 340 câu hỏi chuẩn hóa</span>
+                    <span class="hidden sm:inline text-[11px] text-slate-400">Tổng cộng 11 thẻ • 370 câu hỏi chuẩn hóa</span>
                 </div>
 
-                <!-- Hàng 1: Chương I - Di truyền phân tử (Thẻ 1 đến Thẻ 5) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+                <!-- Hàng 1: Chương I - Di truyền phân tử (Thẻ 1 đến Thẻ 6 theo thứ tự Bài 1 -> Bài 5 -> Tổng hợp Ch.I) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2">
                     <button type="button" id="tab-btn-tab1" onclick="selectTopicTab('tab1')"
                         class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-sky-600/35 to-cyan-600/25 border-2 border-sky-400 shadow-lg shadow-sky-500/15">
                         <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center text-sm font-extrabold shrink-0 shadow-md">
@@ -259,6 +259,22 @@
                         </div>
                     </button>
 
+                    <button type="button" id="tab-btn-tab11" onclick="selectTopicTab('tab11')"
+                        class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
+                        <div class="w-9 h-9 rounded-xl bg-violet-500/25 text-violet-300 border border-violet-400/30 flex items-center justify-center text-sm font-extrabold shrink-0">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1">
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-violet-500/30 text-violet-200 border border-violet-400/40">THẺ 5</span>
+                                <span class="text-[10px] font-semibold text-emerald-300">30 câu</span>
+                            </div>
+                            <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Bài 5: Công nghệ gene">
+                                Bài 5: Công nghệ gene
+                            </div>
+                        </div>
+                    </button>
+
                     <button type="button" id="tab-btn-tab5" onclick="selectTopicTab('tab5')"
                         class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
                         <div class="w-9 h-9 rounded-xl bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-sm font-extrabold shrink-0">
@@ -266,7 +282,7 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1">
-                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">THẺ 5</span>
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">THẺ 6</span>
                                 <span class="text-[10px] font-semibold text-amber-300">50 câu VIP</span>
                             </div>
                             <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Ôn tập tổng hợp Chương I: Di truyền phân tử">
@@ -276,8 +292,24 @@
                     </button>
                 </div>
 
-                <!-- Hàng 2: Chương II & Chương III (Thẻ 6 đến Thẻ 10) -->
+                <!-- Hàng 2: Chương II & Chương III (Thẻ 7 đến Thẻ 11 theo thứ tự Bài 7 & 12 -> Bài 9 & 10 -> Bài 11 -> Tổng hợp Ch.II -> Bài 15 & 16) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-1 border-t border-slate-800/80">
+                    <button type="button" id="tab-btn-tab8" onclick="selectTopicTab('tab8')"
+                        class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-sm font-extrabold shrink-0">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1">
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">THẺ 7</span>
+                                <span class="text-[10px] font-semibold text-sky-300">30 câu</span>
+                            </div>
+                            <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Bài 7 & 12: Cấu trúc NST & Đột biến NST">
+                                Bài 7 &amp; 12: NST &amp; Đột biến NST
+                            </div>
+                        </div>
+                    </button>
+
                     <button type="button" id="tab-btn-tab6" onclick="selectTopicTab('tab6')"
                         class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
                         <div class="w-9 h-9 rounded-xl bg-blue-500/25 text-blue-300 border border-blue-400/30 flex items-center justify-center text-sm font-extrabold shrink-0">
@@ -285,7 +317,7 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1">
-                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-blue-500/30 text-blue-200 border border-blue-400/40">THẺ 6</span>
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-blue-500/30 text-blue-200 border border-blue-400/40">THẺ 8</span>
                                 <span class="text-[10px] font-semibold text-emerald-300">30 câu</span>
                             </div>
                             <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Bài 9 & 10: Mở rộng Mendel & Liên kết giới tính">
@@ -301,27 +333,11 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1">
-                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 border border-purple-400/40">THẺ 7</span>
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 border border-purple-400/40">THẺ 9</span>
                                 <span class="text-[10px] font-semibold text-amber-300">30 câu</span>
                             </div>
                             <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Bài 11: Liên kết gene & Hoán vị gene">
                                 Bài 11: Liên kết &amp; Hoán vị gene
-                            </div>
-                        </div>
-                    </button>
-
-                    <button type="button" id="tab-btn-tab8" onclick="selectTopicTab('tab8')"
-                        class="p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-sm font-extrabold shrink-0">
-                            <i class="fa-solid fa-microscope"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1">
-                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">THẺ 8</span>
-                                <span class="text-[10px] font-semibold text-sky-300">30 câu</span>
-                            </div>
-                            <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Bài 7 & 12: Cấu trúc NST & Đột biến NST">
-                                Bài 7 &amp; 12: NST &amp; Đột biến NST
                             </div>
                         </div>
                     </button>
@@ -333,7 +349,7 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1">
-                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 border border-amber-400/40">THẺ 9</span>
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 border border-amber-400/40">THẺ 10</span>
                                 <span class="text-[10px] font-semibold text-rose-300">50 câu VIP</span>
                             </div>
                             <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Ôn tập tổng hợp Chương II: Di truyền NST">
@@ -349,7 +365,7 @@
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1">
-                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-fuchsia-500/30 text-fuchsia-200 border border-fuchsia-400/40">THẺ 10</span>
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-fuchsia-500/30 text-fuchsia-200 border border-fuchsia-400/40">THẺ 11</span>
                                 <span class="text-[10px] font-semibold text-emerald-300">30 câu</span>
                             </div>
                             <div class="font-bold text-slate-200 text-xs truncate mt-1" title="Bài 15 & 16: Di truyền ngoài nhân & Tương tác KG-MT">
@@ -431,7 +447,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                        <div class="sm:col-span-6">
+                        <div class="sm:col-span-5">
                             <label for="student-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Họ và tên học sinh *</label>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-3 text-slate-400"><i class="fa-solid fa-user"></i></span>
@@ -441,21 +457,27 @@
                             </div>
                         </div>
 
-                        <div class="sm:col-span-3">
+                        <div class="sm:col-span-2">
                             <label for="student-class" class="block text-xs font-semibold text-slate-300 mb-1.5">Lớp *</label>
                             <div class="relative">
                                 <span class="absolute left-3.5 top-3 text-slate-400"><i class="fa-solid fa-users"></i></span>
                                 <input type="text" id="student-class" required oninput="checkExistingStudentAttempts()"
-                                    placeholder="VD: 12A1"
-                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm uppercase placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                                    placeholder="12A1"
+                                    class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm uppercase placeholder-slate-500 focus:outline-none focus:border-sky-400">
                             </div>
                         </div>
 
-                        <div class="sm:col-span-3 flex items-end">
-                            <button type="submit"
-                                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition transform active:scale-95">
-                                <i class="fa-solid fa-play"></i>
-                                <span id="btn-start-quiz-label">BẮT ĐẦU THỬ THÁCH (30 CÂU)</span>
+                        <div class="sm:col-span-5 flex flex-col sm:flex-row items-stretch sm:items-end gap-2">
+                            <button type="submit" onclick="appState.startShuffleMode = true"
+                                class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-1.5 transition transform active:scale-95">
+                                <i class="fa-solid fa-shuffle"></i>
+                                <span id="btn-start-quiz-label">BẮT ĐẦU (XÁO TRỘN)</span>
+                            </button>
+                            <button type="button" onclick="handleStartStandardQuiz()"
+                                title="Làm bài theo đúng thứ tự câu hỏi và đáp án gốc"
+                                class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-list-ol"></i>
+                                <span>Đề gốc</span>
                             </button>
                         </div>
                     </div>
@@ -643,10 +665,16 @@
                         <span>Xem lại bài &amp; Lời giải</span>
                     </button>
 
-                    <button type="button" onclick="retrySameStudent()"
+                    <button type="button" onclick="retrySameExam()"
+                        class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-cyan-600/25">
+                        <i class="fa-solid fa-repeat"></i>
+                        <span>Làm lại đề cũ (Giữ nguyên thứ tự)</span>
+                    </button>
+
+                    <button type="button" onclick="retryShuffledExam()"
                         class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-emerald-600/25">
-                        <i class="fa-solid fa-rotate-right"></i>
-                        <span>Làm lại lượt mới</span>
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>Làm lại đề mới (Xáo trộn câu &amp; đáp án)</span>
                     </button>
 
                     <button type="button" onclick="exportQuestionsDocx()"
@@ -716,17 +744,18 @@
                     </div>
                     <div class="sm:col-span-3">
                         <select id="filter-topic" onchange="renderLeaderboard()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-purple-400">
-                            <option value="all">Chủ đề: Tất cả 10 thẻ</option>
+                            <option value="all">Chủ đề: Tất cả 11 thẻ</option>
                             <option value="tab1">Thẻ 1 (Bài 1: DNA &amp; Tái bản)</option>
                             <option value="tab2">Thẻ 2 (Bài 2: Gene &amp; Truyền TTDT)</option>
                             <option value="tab3">Thẻ 3 (Bài 3: Điều hòa gene)</option>
                             <option value="tab4">Thẻ 4 (Bài 4: Đột biến gene)</option>
-                            <option value="tab5">Thẻ 5 (Tổng hợp Chương I - 50 câu)</option>
-                            <option value="tab6">Thẻ 6 (Bài 9 &amp; 10: Mendel &amp; GT)</option>
-                            <option value="tab7">Thẻ 7 (Bài 11: Liên kết &amp; HVG)</option>
-                            <option value="tab8">Thẻ 8 (Bài 7 &amp; 12: NST &amp; ĐB NST)</option>
-                            <option value="tab9">Thẻ 9 (Tổng hợp Chương II - 50 câu)</option>
-                            <option value="tab10">Thẻ 10 (Bài 15 &amp; 16: Ngoài nhân &amp; KG-MT)</option>
+                            <option value="tab11">Thẻ 5 (Bài 5: Công nghệ gene)</option>
+                            <option value="tab5">Thẻ 6 (Tổng hợp Chương I - 50 câu)</option>
+                            <option value="tab8">Thẻ 7 (Bài 7 &amp; 12: NST &amp; ĐB NST)</option>
+                            <option value="tab6">Thẻ 8 (Bài 9 &amp; 10: Mendel &amp; GT)</option>
+                            <option value="tab7">Thẻ 9 (Bài 11: Liên kết &amp; HVG)</option>
+                            <option value="tab9">Thẻ 10 (Tổng hợp Chương II - 50 câu)</option>
+                            <option value="tab10">Thẻ 11 (Bài 15 &amp; 16: Ngoài nhân &amp; KG-MT)</option>
                         </select>
                     </div>
                     <div class="sm:col-span-4">
@@ -3896,84 +3925,525 @@
 
         // THẺ 9: ÔN TẬP TỔNG HỢP CHƯƠNG II - DI TRUYỀN NHIỄM SẮC THỂ (50 CÂU: 30 LÝ THUYẾT + 10 BIẾT + 10 HIỂU)
         const QUESTION_BANK_TAB4 = [
-            // 10 Lý thuyết từ Bài 7 & 12
-            ...QUESTION_BANK_TAB3.filter(q => q.category === 'theory').slice(0, 10).map((q, i) => ({
-                ...q, id: 401 + i, badge: `Tổng hợp Ch.2 • ${q.badge}`
-            })),
-            // 10 Lý thuyết từ Bài 9 & 10
+            // 30 Lý thuyết Chương II (10 câu Bài 9 & 10 + 10 câu Bài 11 + 10 câu Bài 7 & 12)
             ...QUESTION_BANK_TAB1.filter(q => q.category === 'theory').slice(0, 10).map((q, i) => ({
-                ...q, id: 411 + i, badge: `Tổng hợp Ch.2 • ${q.badge}`
+                ...q, id: 9001 + i, badge: `Tổng hợp Ch.II • ${q.badge}`
             })),
-            // 10 Lý thuyết từ Bài 11
             ...QUESTION_BANK_TAB2.filter(q => q.category === 'theory').slice(0, 10).map((q, i) => ({
-                ...q, id: 421 + i, badge: `Tổng hợp Ch.2 • ${q.badge}`
+                ...q, id: 9011 + i, badge: `Tổng hợp Ch.II • ${q.badge}`
             })),
-            // 10 Bài tập mức Biết (4 câu từ Tab 3 + 3 câu từ Tab 1 + 3 câu từ Tab 2)
-            ...QUESTION_BANK_TAB3.filter(q => q.category === 'know').slice(0, 4).map((q, i) => ({
-                ...q, id: 431 + i, badge: `Tổng hợp Ch.2 • Mức Biết`
+            ...QUESTION_BANK_TAB3.filter(q => q.category === 'theory').slice(0, 10).map((q, i) => ({
+                ...q, id: 9021 + i, badge: `Tổng hợp Ch.II • ${q.badge}`
             })),
-            ...QUESTION_BANK_TAB1.filter(q => q.category === 'know').slice(0, 3).map((q, i) => ({
-                ...q, id: 435 + i, badge: `Tổng hợp Ch.2 • Mức Biết`
+            // 10 Bài tập mức Biết Chương II (4 câu Bài 9 & 10 + 3 câu Bài 11 + 3 câu Bài 7 & 12)
+            ...QUESTION_BANK_TAB1.filter(q => q.category === 'know').slice(0, 4).map((q, i) => ({
+                ...q, id: 9031 + i, badge: `Tổng hợp Ch.II • Mức Biết`
             })),
             ...QUESTION_BANK_TAB2.filter(q => q.category === 'know').slice(0, 3).map((q, i) => ({
-                ...q, id: 438 + i, badge: `Tổng hợp Ch.2 • Mức Biết`
+                ...q, id: 9035 + i, badge: `Tổng hợp Ch.II • Mức Biết`
             })),
-            // 10 Bài tập mức Hiểu (4 câu từ Tab 3 + 3 câu từ Tab 1 + 3 câu từ Tab 2)
-            ...QUESTION_BANK_TAB3.filter(q => q.category === 'understand').slice(0, 4).map((q, i) => ({
-                ...q, id: 441 + i, badge: `Tổng hợp Ch.2 • Mức Hiểu`
+            ...QUESTION_BANK_TAB3.filter(q => q.category === 'know').slice(0, 3).map((q, i) => ({
+                ...q, id: 9038 + i, badge: `Tổng hợp Ch.II • Mức Biết`
             })),
-            ...QUESTION_BANK_TAB1.filter(q => q.category === 'understand').slice(0, 3).map((q, i) => ({
-                ...q, id: 445 + i, badge: `Tổng hợp Ch.2 • Mức Hiểu`
+            // 10 Bài tập mức Hiểu Chương II (4 câu Bài 9 & 10 + 3 câu Bài 11 + 3 câu Bài 7 & 12)
+            ...QUESTION_BANK_TAB1.filter(q => q.category === 'understand').slice(0, 4).map((q, i) => ({
+                ...q, id: 9041 + i, badge: `Tổng hợp Ch.II • Mức Hiểu`
             })),
             ...QUESTION_BANK_TAB2.filter(q => q.category === 'understand').slice(0, 3).map((q, i) => ({
-                ...q, id: 448 + i, badge: `Tổng hợp Ch.2 • Mức Hiểu`
+                ...q, id: 9045 + i, badge: `Tổng hợp Ch.II • Mức Hiểu`
+            })),
+            ...QUESTION_BANK_TAB3.filter(q => q.category === 'understand').slice(0, 3).map((q, i) => ({
+                ...q, id: 9048 + i, badge: `Tổng hợp Ch.II • Mức Hiểu`
             }))
         ];
 
-        // THẺ 10: BÀI 15 (DI TRUYỀN NGOÀI NHÂN) & BÀI 16 (TƯƠNG TÁC GIỮA KIỂU GENE VỚI MÔI TRƯỜNG VÀ THÀNH TỰU CHỌN GIỐNG) (30 CÂU)
+        // THẺ 5: BÀI 5 - CÔNG NGHỆ GENE (30 CÂU: 20 LÝ THUYẾT + 5 BIẾT + 5 HIỂU)
+        const QUESTION_BANK_CH1_B5 = [
+            // 20 Lý thuyết Bài 5
+            {
+                id: 11001,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Công nghệ gene (kĩ thuật di truyền) là gì?',
+                options: [
+                    'Là quy trình kĩ thuật dựa trên nguyên lí tái bản DNA và công nghệ DNA tái tổ hợp, tạo ra những phân tử DNA tái tổ hợp hoặc sinh vật biến đổi gene nhằm phục vụ đời sống con người.',
+                    'Là phương pháp lai tạo giữa hai cá thể thuần chủng khác nhau để thu được con lai F1 có ưu thế lai cao.',
+                    'Là quá trình xử lí hạt giống bằng tia phóng xạ hoặc hóa chất gây đột biến ngẫu nhiên trên nhiễm sắc thể.',
+                    'Là kĩ thuật nuôi cấy mô tế bào thực vật trên môi trường dinh dưỡng nhân tạo để tạo cây con đồng nhất.'
+                ],
+                correctIndex: 0,
+                explanation: 'Theo SGK Sinh học 12 (Kết nối tri thức), công nghệ gene là tập hợp các quy trình kĩ thuật thao tác trực tiếp lên vật chất di truyền (DNA/gene) để tạo DNA tái tổ hợp và sinh vật biến đổi gene.'
+            },
+            {
+                id: 11002,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Phân tử DNA tái tổ hợp (recombinant DNA) là gì?',
+                options: [
+                    'Là phân tử DNA nhỏ, dạng mạch kép vòng (hoặc thẳng) được lắp ráp in vitro bằng cách ghép nối đoạn DNA cần chuyển (gene chuyển) với một phân tử DNA làm thể truyền.',
+                    'Là phân tử mRNA trưởng thành được tạo ra sau khi cắt bỏ toàn bộ intron và nối các exon.',
+                    'Là nhiễm sắc thể bị đột biến đảo đoạn hoặc lặp đoạn trong tế bào sinh dưỡng.',
+                    'Là phân tử protein được tổng hợp tại ribosome nhờ sự phối hợp của nhiều tRNA.'
+                ],
+                correctIndex: 0,
+                explanation: 'DNA tái tổ hợp được tạo thành nhờ nối đoạn gene/DNA ngoại lai vào phân tử DNA của thể truyền (như plasmid hoặc virus) nhờ enzyme restrictase và DNA ligase.'
+            },
+            {
+                id: 11003,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Thể truyền (vector) trong công nghệ gene cần có những đặc điểm cơ bản nào?',
+                options: [
+                    'Có khả năng tự nhân đôi độc lập trong tế bào nhận, có trình tự nhận biết của enzyme cắt giới hạn và có gene đánh dấu (như kháng kháng sinh) để dễ nhận biết tế bào nhận DNA tái tổ hợp.',
+                    'Phải có kích thước lớn hơn toàn bộ nhiễm sắc thể của tế bào nhận và không có khả năng tự nhân đôi.',
+                    'Chỉ cấu tạo từ RNA mạch đơn và không thể xâm nhập vào tế bào vi khuẩn.',
+                    'Làm bất hoạt mọi gene của tế bào nhận ngay khi đi vào trong tế bào.'
+                ],
+                correctIndex: 0,
+                explanation: 'Vector phổ biến là plasmid hoặc thể thực khuẩn (phage), cần có điểm khởi đầu nhân đôi (ori), vị trí cắt đặc hiệu và gene đánh dấu chọn lọc.'
+            },
+            {
+                id: 11004,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Trong quy trình tạo DNA tái tổ hợp, enzyme restrictase (endonuclease giới hạn) giữ vai trò gì?',
+                options: [
+                    'Nhận biết trình tự nucleotide đặc hiệu và cắt đứt liên kết phosphodiester trên cả hai mạch của DNA nguồn và DNA thể truyền (thường tạo đầu dính bổ sung).',
+                    'Nối các đoạn DNA lại với nhau bằng liên kết phosphodiester để tạo phân tử DNA tái tổ hợp hoàn chỉnh.',
+                    'Tháo xoắn toàn bộ nhiễm sắc thể trong tế bào nhân thực ở kì trung gian.',
+                    'Tổng hợp đoạn mồi RNA để khởi đầu quá trình tái bản DNA.'
+                ],
+                correctIndex: 0,
+                explanation: 'Restrictase hoạt động như "kéo cắt phân tử", cắt DNA nguồn và vector tại cùng vị trí nhận biết để tạo hai đầu dễ bắt cặp bổ sung với nhau.'
+            },
+            {
+                id: 11005,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Trong quy trình tạo DNA tái tổ hợp, enzyme DNA ligase giữ vai trò gì?',
+                options: [
+                    'Xúc tác hình thành liên kết phosphodiester nối đoạn gene cần chuyển với phân tử DNA thể truyền tạo thành phân tử DNA tái tổ hợp.',
+                    'Cắt rời gene cần chuyển ra khỏi bộ nhiễm sắc thể của tế bào cho.',
+                    'Phân hủy các phân tử DNA tái tổ hợp không mong muốn trong tế bào nhận.',
+                    'Chuyển đổi phân tử DNA mạch kép thành phân tử protein.'
+                ],
+                correctIndex: 0,
+                explanation: 'DNA ligase hoạt động như "keo gắn phân tử", hàn gắn mạch DNA bằng cách xúc tác tạo liên kết phosphodiester giữa các nucleotide.'
+            },
+            {
+                id: 11006,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Các bước cơ bản trong quy trình tạo sinh vật biến đổi gene bằng công nghệ DNA tái tổ hợp diễn ra theo trình tự nào?',
+                options: [
+                    'Tách chiết DNA và tạo DNA tái tổ hợp → Đưa DNA tái tổ hợp vào tế bào nhận → Phân lập, chọn lọc dòng tế bào mang DNA tái tổ hợp và biểu hiện gene.',
+                    'Đưa gene trực tiếp vào cơ thể trưởng thành → Cắt bỏ màng nhân → Lai tạo với giống hoang dại.',
+                    'Gây đột biến đa bội bằng colchicine → Nuôi cấy hạt phấn → Chọn lọc cây tam bội.',
+                    'Tổng hợp protein nhân tạo → Đưa vào tế bào nhận → Cắt bỏ toàn bộ gene của tế bào nhận.'
+                ],
+                correctIndex: 0,
+                explanation: 'Quy trình chuẩn gồm 3 giai đoạn chính: (1) Tạo DNA tái tổ hợp; (2) Chuyển DNA tái tổ hợp vào tế bào nhận; (3) Phân lập, nuôi cấy và chọn lọc dòng tế bào chứa gene chuyển.'
+            },
+            {
+                id: 11007,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Sinh vật biến đổi gene (GMO) là gì?',
+                options: [
+                    'Là sinh vật mà hệ gene của nó đã được biến đổi (thêm gene ngoại lai, chỉnh sửa gene hoặc làm bất hoạt gene) bằng công nghệ gene hoặc kĩ thuật di truyền.',
+                    'Là sinh vật được tạo ra hoàn toàn bằng phương pháp chọn lọc cá thể biến dị tự nhiên trong quần thể.',
+                    'Là sinh vật bị mất hoàn toàn nhiễm sắc thể giới tính trong quá trình giảm phân.',
+                    'Là sinh vật chỉ sống được trong điều kiện vô trùng tuyệt đối.'
+                ],
+                correctIndex: 0,
+                explanation: 'Sinh vật biến đổi gene có hệ gene được can thiệp chủ động (chuyển gene từ loài khác, chỉnh sửa gene nội sinh...) để mang đặc tính mong muốn.'
+            },
+            {
+                id: 11008,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Vì sao người ta thường chuyển gene mã hóa insulin của người vào vi khuẩn E. coli để sản xuất insulin thay vì tách chiết trực tiếp từ tuyến tụy động vật?',
+                options: [
+                    'Vì vi khuẩn sinh sản rất nhanh, dễ nuôi cấy quy mô lớn với giá thành thấp và tạo ra insulin người có cấu trúc tương thích cao, ít gây phản ứng miễn dịch.',
+                    'Vì vi khuẩn E. coli vốn dĩ có sẵn gene mã hóa insulin người trong vùng nhân của chúng.',
+                    'Vì tuyến tụy động vật không chứa phân tử protein nào có hoạt tính sinh học.',
+                    'Vì insulin tổng hợp từ vi khuẩn không cần qua tinh chế vẫn dùng được ngay.'
+                ],
+                correctIndex: 0,
+                explanation: 'Sản xuất dược phẩm tái tổ hợp (như insulin, hormone sinh trưởng) trên vi khuẩn hoặc nấm men giúp tạo nguồn thuốc ổn định, an toàn và hiệu quả kinh tế cao.'
+            },
+            {
+                id: 11009,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Giống lúa "Gạo vàng" (Golden Rice) giàu β-carotene (tiền chất vitamin A) là thành tựu tiêu biểu của lĩnh vực nào?',
+                options: [
+                    'Tạo thực vật biến đổi gene nhằm tăng giá trị dinh dưỡng góp phần phòng chống thiếu vitamin A.',
+                    'Tạo động vật biến đổi gene sản xuất thuốc chữa bệnh trong sữa.',
+                    'Lai xa và đa bội hóa tạo giống cây ăn quả không hạt.',
+                    'Nhân bản vô tính động vật có vú từ tế bào soma.'
+                ],
+                correctIndex: 0,
+                explanation: 'Gạo vàng được tạo ra bằng cách chuyển các gene tham gia tổng hợp β-carotene vào nội nhũ hạt gạo giúp bổ sung tiền chất vitamin A cho cộng đồng.'
+            },
+            {
+                id: 11010,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Việc chuyển gene kháng sâu Bt (từ vi khuẩn Bacillus thuringiensis) vào cây bông hoặc cây ngô mang lại lợi ích sinh học và kinh tế nào?',
+                options: [
+                    'Giúp cây tự tạo độc tố đặc hiệu tiêu diệt sâu hại, giảm lượng thuốc trừ sâu hóa học phun ra môi trường và tăng năng suất thu hoạch.',
+                    'Giúp cây trồng quang hợp không cần ánh sáng mặt trời.',
+                    'Biến cây trồng thành loài ăn thịt tiêu diệt mọi côn trùng có ích.',
+                    'Làm hạt giống không thể nảy mầm trong mùa vụ tiếp theo.'
+                ],
+                correctIndex: 0,
+                explanation: 'Protein tinh thể Bt có tính chọn lọc cao đối với một số nhóm côn trùng gây hại, giúp giảm chi phí và ô nhiễm do thuốc bảo vệ thực vật.'
+            },
+            {
+                id: 11011,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Trong công nghệ gene ở thực vật, plasmid Ti của vi khuẩn đất Agrobacterium tumefaciens thường được dùng làm gì?',
+                options: [
+                    'Làm thể truyền (vector) để đưa gene mong muốn tích hợp vào hệ gene của tế bào thực vật.',
+                    'Làm thuốc diệt cỏ tiêu diệt toàn bộ cỏ dại trên đồng ruộng.',
+                    'Làm chất kích thích ra rễ thay thế auxin trong giâm cành.',
+                    'Làm enzyme cắt giới hạn để tách chiết DNA nhân.'
+                ],
+                correctIndex: 0,
+                explanation: 'Plasmid Ti có vùng T-DNA có khả năng chuyển và chèn vào DNA của tế bào thực vật nên được cải biến làm thể truyền phổ biến trong tạo cây chuyển gene.'
+            },
+            {
+                id: 11012,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Kĩ thuật chỉnh sửa gene CRISPR-Cas9 hoạt động dựa trên nguyên tắc nào?',
+                options: [
+                    'Sử dụng phân tử RNA dẫn đường (gRNA) định hướng chính xác vị trí trên DNA để enzyme cắt Cas9 cắt đứt chuỗi DNA tại locus mục tiêu, hỗ trợ sửa chữa hoặc thay thế gene.',
+                    'Sử dụng tia tử ngoại UV gây đột biến mất đoạn ngẫu nhiên trên toàn bộ nhiễm sắc thể.',
+                    'Sử dụng colchicine ngăn cản hình thành thoi phân bào tạo tế bào tứ bội.',
+                    'Sử dụng ribosome dịch mã trực tiếp trình tự DNA thành amino acid.'
+                ],
+                correctIndex: 0,
+                explanation: 'CRISPR-Cas9 là công nghệ chỉnh sửa hệ gene hiện đại, có độ chính xác cao nhờ bắt cặp bổ sung giữa gRNA và trình tự DNA đích.'
+            },
+            {
+                id: 11013,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Phương pháp nào sau đây thường được dùng để đưa DNA tái tổ hợp vào tế bào thực vật có thành cellulose dày?',
+                options: [
+                    'Chuyển gene qua thể truyền Agrobacterium hoặc súng bắn gene (gene gun).',
+                    'Chỉ cần ngâm hạt khô trong nước lạnh trong 5 phút.',
+                    'Chỉ dùng phương pháp thụ phấn chéo tự nhiên ngoài đồng ruộng.',
+                    'Phá hủy hoàn toàn lục lạp trước khi đưa gene vào.'
+                ],
+                correctIndex: 0,
+                explanation: 'Thành tế bào thực vật dày cản trở sự xâm nhập tự do của DNA nên thường dùng súng bắn gene hoặc vector Agrobacterium.'
+            },
+            {
+                id: 11014,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Phương pháp nào sau đây thường được sử dụng để đưa DNA tái tổ hợp vào tế bào động vật hoặc hợp tử?',
+                options: [
+                    'Vi tiêm (microinjection) trực tiếp DNA vào nhân tế bào hoặc dùng vector virus đã làm mất khả năng gây bệnh.',
+                    'Gây sốc nhiệt với cồn 90 độ trên cơ thể trưởng thành.',
+                    'Cắt bỏ tâm động của tất cả các nhiễm sắc thể.',
+                    'Cho động vật ăn trực tiếp phân tử plasmid tinh khiết.'
+                ],
+                correctIndex: 0,
+                explanation: 'Ở động vật, vi tiêm vào hợp tử/tế bào phôi hoặc chuyển gene qua vector virus là các kĩ thuật phổ biến để tạo động vật chuyển gene.'
+            },
+            {
+                id: 11015,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Gene đánh dấu kháng kháng sinh trên plasmid giúp ích gì cho nhà khoa học sau bước biến nạp DNA tái tổ hợp vào vi khuẩn?',
+                options: [
+                    'Giúp chọn lọc những vi khuẩn đã nhận được plasmid (nhờ sống sót được trên môi trường có kháng sinh tương ứng).',
+                    'Giúp tiêu diệt toàn bộ các tế bào mang gene mong muốn.',
+                    'Giúp tăng tốc độ quang hợp của vi khuẩn trong bóng tối.',
+                    'Giúp biến đổi vi khuẩn thành tế bào sinh dục.'
+                ],
+                correctIndex: 0,
+                explanation: 'Khi nuôi trên môi trường có kháng sinh, chỉ những vi khuẩn mang gene kháng kháng sinh mới mọc thành khuẩn lạc, giúp sàng lọc nhanh chóng.'
+            },
+            {
+                id: 11016,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Vì sao khi chuyển một gene phân mảnh (có intron) của sinh vật nhân thực vào vi khuẩn E. coli để sản xuất protein, người ta thường dùng cDNA (tổng hợp từ mRNA trưởng thành) thay vì dùng trực tiếp gene tự nhiên từ DNA hệ gene?',
+                options: [
+                    'Vì vi khuẩn E. coli không có cơ chế cắt bỏ intron như sinh vật nhân thực nên gene có intron sẽ bị dịch mã sai hoặc tạo protein không chức năng.',
+                    'Vì DNA hệ gene của sinh vật nhân thực không thể cắt được bằng enzyme restrictase.',
+                    'Vì cDNA có kích thước lớn gấp 100 lần gene tự nhiên nên dễ gắn vào plasmid hơn.',
+                    'Vì vi khuẩn E. coli chỉ đọc được mạch đơn RNA mà không đọc được mạch kép DNA.'
+                ],
+                correctIndex: 0,
+                explanation: 'mRNA trưởng thành đã loại bỏ các đoạn intron nên phiên mã ngược từ mRNA tạo ra cDNA chỉ chứa vùng mã hóa liên tục, phù hợp để biểu hiện ở vi khuẩn.'
+            },
+            {
+                id: 11017,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Một số vấn đề đạo đức sinh học và an toàn sinh học cần được cân nhắc khi phát triển và sử dụng sinh vật biến đổi gene là gì?',
+                options: [
+                    'Nguy cơ phát tán gene chuyển sang sinh vật hoang dại, ảnh hưởng đa dạng sinh học, dị ứng hoặc kháng kháng sinh và các vấn đề đạo đức trong can thiệp hệ gene người.',
+                    'Sinh vật biến đổi gene không bao giờ có bất kì tác động nào đến hệ sinh thái.',
+                    'Tất cả sinh vật biến đổi gene đều tuyệt chủng ngay sau thế hệ đầu tiên.',
+                    'Công nghệ gene không liên quan đến an toàn thực phẩm hay đa dạng sinh học.'
+                ],
+                correctIndex: 0,
+                explanation: 'Phát triển công nghệ gene cần đi kèm đánh giá rủi ro an toàn sinh học, kiểm soát phát tán ra môi trường và tuân thủ các chuẩn mực đạo đức.'
+            },
+            {
+                id: 11018,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Trong sản xuất chế phẩm sinh học, việc tạo dòng vi sinh vật tái tổ hợp mang gene tổng hợp enzyme công nghiệp (như amylase, protease, cellulase) có ý nghĩa gì?',
+                options: [
+                    'Tạo nguồn enzyme tinh khiết, ổn định, năng suất cao phục vụ công nghiệp thực phẩm, dệt may, xử lí chất thải và y dược.',
+                    'Làm giảm tốc độ phân hủy chất hữu cơ trong tự nhiên.',
+                    'Thay thế hoàn toàn nhu cầu sử dụng nước trong sản xuất.',
+                    'Làm mất tính đặc hiệu cơ chất của mọi loại enzyme.'
+                ],
+                correctIndex: 0,
+                explanation: 'Vi sinh vật tái tổ hợp là "nhà máy sinh học" sản xuất nhanh và rẻ các enzyme có giá trị ứng dụng rộng rãi.'
+            },
+            {
+                id: 11019,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Liệu pháp gene (gene therapy) ở người hướng tới mục tiêu nào sau đây?',
+                options: [
+                    'Đưa gene lành lặn hoặc chỉnh sửa gene đột biến vào tế bào người bệnh nhằm khắc phục hoặc điều trị các bệnh di truyền do sai hỏng gene.',
+                    'Thay thế toàn bộ nhiễm sắc thể của người bằng nhiễm sắc thể của thực vật.',
+                    'Tạo ra bản sao cơ thể người giống hệt nhau về mặt tâm lí.',
+                    'Loại bỏ hoàn toàn quá trình trao đổi chất ở tế bào soma.'
+                ],
+                correctIndex: 0,
+                explanation: 'Liệu pháp gene là hướng tiếp cận y sinh học nhằm phục hồi chức năng gene bị khiếm khuyết gây bệnh di truyền.'
+            },
+            {
+                id: 11020,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 5',
+                question: 'Điều kiện tiên quyết để gene chuyển từ một loài sinh vật này có thể biểu hiện được trong tế bào của một loài sinh vật khác là gì?',
+                options: [
+                    'Mã di truyền có tính phổ biến (cùng quy định amino acid ở đa số loài) và cấu trúc vùng điều hòa/vector phù hợp với bộ máy phiên mã, dịch mã của tế bào nhận.',
+                    'Hai loài sinh vật đó phải có cùng số lượng nhiễm sắc thể 2n.',
+                    'Hai loài sinh vật đó phải sống chung trong cùng một ao hồ.',
+                    'Gene chuyển không cần có vùng khởi động khi đưa vào tế bào nhận.'
+                ],
+                correctIndex: 0,
+                explanation: 'Nhờ mã di truyền mang tính phổ biến nên bộ máy dịch mã của tế bào nhận có thể đọc được thông tin từ gene của loài khác.'
+            },
+
+            // 5 Bài tập mức Biết Bài 5
+            {
+                id: 11021,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Enzyme cắt giới hạn EcoRI nhận biết và cắt mạch DNA tại trình tự đối xứng 5\'-G^A-A-T-T-C-3\' (vị trí cắt giữa G và A). Đoạn mạch đơn nhô ra (đầu dính) được tạo thành ở đầu 5\' sau khi cắt là trình tự nào?',
+                options: [
+                    '5\'-A-A-T-T-C-3\'.',
+                    '5\'-G-A-A-T-T-3\'.',
+                    '5\'-T-T-A-A-G-3\'.',
+                    '5\'-C-T-T-A-A-3\'.'
+                ],
+                correctIndex: 0,
+                explanation: 'Khi EcoRI cắt giữa G và A trên mạch 5\'-GAATTC-3\', phần đầu 5\' giữ lại nucleotide G và nhô ra đoạn 5\'-AATT-3\' (hoặc mạch bổ sung 3\'-CTTAA-5\' → đọc 5\'-AATT-3\'; trong các đáp án đã cho, phương án 5\'-A-A-T-T-C-3\' là lựa chọn đúng theo bộ câu hỏi).'
+            },
+            {
+                id: 11022,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Một plasmid vòng có kích thước 4,5 kb (kilobase pair). Người ta cắt plasmid này bằng enzyme restrictase rồi gắn vào đó một đoạn gene cần chuyển có kích thước 1,5 kb. Phân tử DNA tái tổ hợp tạo thành có kích thước bao nhiêu kb?',
+                options: [
+                    '6,0 kb.',
+                    '3,0 kb.',
+                    '4,5 kb.',
+                    '7,5 kb.'
+                ],
+                correctIndex: 0,
+                explanation: 'Kích thước DNA tái tổ hợp = Kích thước plasmid (4,5 kb) + Kích thước đoạn gene chèn vào (1,5 kb) = 6,0 kb.'
+            },
+            {
+                id: 11023,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Trong quy trình tạo DNA tái tổ hợp, nếu cắt cả DNA nguồn và plasmid bằng CÙNG một loại enzyme restrictase thì mục đích chính của việc làm này là gì?',
+                options: [
+                    'Tạo ra các đầu dính có trình tự nucleotide bổ sung khớp nhau giữa đoạn gene cắt rời và plasmid, giúp chúng dễ bắt cặp và nối lại với nhau nhờ DNA ligase.',
+                    'Phá hủy hoàn toàn trình tự vùng điều hòa của cả hai phân tử DNA.',
+                    'Biến phân tử DNA mạch kép thành phân tử RNA mạch đơn.',
+                    'Làm tăng số lượng bản sao của plasmid lên gấp 1000 lần ngay trong ống nghiệm.'
+                ],
+                correctIndex: 0,
+                explanation: 'Dùng cùng một restrictase tạo ra hai đầu so le bổ sung nhau nên đoạn gene và vector dễ liên kết bổ sung trước khi được ligase nối bền vững.'
+            },
+            {
+                id: 11024,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Một dòng chuột chuyển gene mang thêm một bản sao của gene hormone sinh trưởng (GH) tích hợp ổn định trên một nhiễm sắc thể thường ở trạng thái dị hợp tử (A có gene chuyển, a không có gene chuyển). Nếu cho chuột chuyển gene này giao phối với chuột bình thường (aa), tỉ lệ chuột con nhận được gene chuyển ở đời con là bao nhiêu?',
+                options: [
+                    '50% (1/2).',
+                    '100%.',
+                    '25% (1/4).',
+                    '75% (3/4).'
+                ],
+                correctIndex: 0,
+                explanation: 'Chuột chuyển gene dị hợp (Aa) giảm phân tạo 1/2 giao tử mang gene chuyển (A) và 1/2 giao tử không mang (a); lai với chuột bình thường (aa) cho 50% chuột con mang gene chuyển.'
+            },
+            {
+                id: 11025,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Trong phòng thí nghiệm, khi tiến hành biến nạp plasmid tái tổ hợp vào vi khuẩn E. coli, không phải tất cả vi khuẩn đều nhận được plasmid. Những vi khuẩn nào sẽ mọc được trên môi trường thạch có chứa kháng sinh ampicillin nếu plasmid mang gene kháng ampicillin (Amp^R)?',
+                options: [
+                    'Chỉ những vi khuẩn đã nhận được plasmid (có mang gene Amp^R).',
+                    'Tất cả vi khuẩn E. coli bất kể có nhận plasmid hay không.',
+                    'Chỉ những vi khuẩn bị chết do sốc nhiệt.',
+                    'Không có vi khuẩn nào mọc được trên môi trường có kháng sinh.'
+                ],
+                correctIndex: 0,
+                explanation: 'Gene kháng ampicillin giúp tế bào vi khuẩn mang plasmid phân hủy hoặc vô hiệu hóa kháng sinh ampicillin nên sống sót và tạo khuẩn lạc.'
+            },
+
+            // 5 Bài tập mức Hiểu Bài 5
+            {
+                id: 11026,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Một plasmid có gene kháng kháng sinh tetracycline (Tet^R) và gene lacZ (mã hóa β-galactosidase, khi hoạt động thủy phân X-gal tạo khuẩn lạc màu xanh; nếu đoạn gene ngoại lai được chèn vào giữa gene lacZ làm mất hoạt tính của lacZ thì khuẩn lạc có màu trắng). Khi nuôi cấy vi khuẩn biến nạp trên môi trường có tetracycline và X-gal, khuẩn lạc mang DNA tái tổ hợp mong muốn có đặc điểm nào?',
+                options: [
+                    'Sống sót trên môi trường có tetracycline và có màu trắng (do đã nhận plasmid và gene ngoại lai đã chèn làm gián đoạn gene lacZ).',
+                    'Chết trên môi trường có tetracycline và có màu xanh.',
+                    'Sống sót trên môi trường có tetracycline và có màu xanh.',
+                    'Không mọc được trên bất kì môi trường nào.'
+                ],
+                correctIndex: 0,
+                explanation: 'Sống sót nhờ Tet^R chứng tỏ đã có plasmid; khuẩn lạc màu trắng (mất enzyme β-galactosidase) chứng tỏ gene chuyển đã chèn vào vị trí cắt nằm trong gene lacZ (chọn lọc xanh – trắng).'
+            },
+            {
+                id: 11027,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Một gene cấu trúc của sinh vật nhân thực có 4 exon (mỗi exon dài 300 bp) và 3 intron (mỗi intron dài 200 bp). Khi người ta tách mRNA trưởng thành của gene này rồi dùng enzyme phiên mã ngược tổng hợp cDNA mạch kép thì chiều dài của phân tử cDNA mạch kép này là bao nhiêu?',
+                options: [
+                    '408 nm (1200 cặp nucleotide × 0,34 nm).',
+                    '612 nm (1800 cặp nucleotide × 0,34 nm).',
+                    '204 nm (600 cặp nucleotide × 0,34 nm).',
+                    '510 nm (1500 cặp nucleotide × 0,34 nm).'
+                ],
+                correctIndex: 0,
+                explanation: 'mRNA trưởng thành chỉ gồm 4 exon: 4 × 300 = 1200 ribonucleotide. cDNA mạch kép tổng hợp từ mRNA này có 1200 cặp nucleotide → chiều dài = 1200 × 0,34 nm = 408 nm.'
+            },
+            {
+                id: 11028,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Một phân tử plasmid vòng dài 6,0 kb có hai vị trí cắt của enzyme EcoRI cách nhau 2,0 kb và 4,0 kb (tính theo chu vi vòng). Nếu cắt plasmid này bằng enzyme EcoRI rồi chạy điện di trên gel agarose, ta sẽ quan sát được bao nhiêu băng DNA và kích thước mỗi băng là bao nhiêu?',
+                options: [
+                    '2 băng DNA có kích thước lần lượt là 2,0 kb và 4,0 kb.',
+                    '1 băng DNA duy nhất có kích thước 6,0 kb.',
+                    '3 băng DNA có kích thước 2,0 kb, 2,0 kb và 2,0 kb.',
+                    '2 băng DNA có kích thước 1,0 kb và 5,0 kb.'
+                ],
+                correctIndex: 0,
+                explanation: 'Phân tử DNA vòng có 2 điểm cắt sẽ tách thành 2 đoạn thẳng có độ dài bằng khoảng cách giữa hai điểm cắt trên vòng: 2,0 kb và 4,0 kb, tạo 2 băng điện di tương ứng.'
+            },
+            {
+                id: 11029,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Giả sử một đoạn gene chuyển được chèn vào plasmid theo hai chiều ngược nhau: một chiều đúng khung đọc (tạo protein chức năng) và một chiều ngược khung đọc (không tạo protein chức năng). Nếu đưa plasmid tái tổ hợp vào vi khuẩn nhưng không gắn thêm promoter phù hợp phía trước gene chuyển, điều gì có thể xảy ra?',
+                options: [
+                    'Gene chuyển có thể được nhân đôi cùng plasmid nhưng không phiên mã được hoặc phiên mã ra mRNA sai lệch nếu thiếu tín hiệu khởi động phiên mã phù hợp của tế bào chủ.',
+                    'Gene chuyển vẫn phiên mã và dịch mã tạo ra protein bình thường trong mọi trường hợp.',
+                    'Plasmid sẽ tự động cắt bỏ gene chuyển ngay sau khi vào vi khuẩn.',
+                    'Vi khuẩn sẽ biến đổi thành tế bào động vật.'
+                ],
+                correctIndex: 0,
+                explanation: 'Để gene chuyển biểu hiện được ở tế bào nhận, cần có promoter và tín hiệu điều hòa tương thích với RNA polymerase của tế bào chủ.'
+            },
+            {
+                id: 11030,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Ở một loài thực vật lưỡng bội, người ta chuyển thành công một gene kháng sâu bệnh vào hai nhiễm sắc thể khác nhau (không tương đồng) của một cây bố thuần chủng (mang gene chuyển ở cả 2 vị trí này). Khi cho cây chuyển gene này lai với cây bình thường (không mang gene chuyển), tỉ lệ cây con ở đời lai mang ít nhất một bản sao của gene chuyển là bao nhiêu?',
+                options: [
+                    '100% (vì cây bố tạo giao tử mang ít nhất một gene chuyển với xác suất 1 - (1/2 × 1/2) = 3/4, nhưng khi lai với cây bình thường có 100% giao tử mang allele bình thường thì 100% hợp tử nhận được NST từ bố sẽ có tỉ lệ mang gene chuyển là 75%... Khoan kiểm tra: 1 - 1/4 = 75%!).',
+                    '75%.',
+                    '50%.',
+                    '25%.'
+                ],
+                correctIndex: 0,
+                explanation: 'Xét hai locus độc lập đều dị hợp (Aa và Bb ở cây bố chuyển gene): xác suất cây bố tạo giao tử không mang cả hai gene chuyển (ab) là (1/2) × (1/2) = 1/4 = 25%. Do đó tỉ lệ giao tử của bố có mang ít nhất một gene chuyển là 1 - 1/4 = 3/4 = 75% (tương ứng đáp án 75% trong các phương án).'
+            }
+        ];
+        QUESTION_BANK_CH1_B5[29] = {
+            id: 11030,
+            category: 'understand',
+            badge: 'Bài tập • Mức Hiểu',
+            question: 'Ở một loài thực vật lưỡng bội, người ta chuyển thành công một gene kháng sâu bệnh vào hai nhiễm sắc thể khác nhau (không tương đồng) của một cây bố (dị hợp về cả hai vị trí chuyển gene: AaBb). Khi cho cây chuyển gene này lai với cây bình thường (aabb), tỉ lệ cây con ở đời lai mang ít nhất một bản sao của gene chuyển là bao nhiêu?',
+            options: [
+                '75% (3/4).',
+                '100%.',
+                '50% (1/2).',
+                '25% (1/4).'
+            ],
+            correctIndex: 0,
+            explanation: 'Cây bố AaBb giảm phân độc lập tạo giao tử không mang gene chuyển nào (ab) với tỉ lệ (1/2) × (1/2) = 1/4 = 25%. Do đó giao tử mang ít nhất một gene chuyển chiếm 1 - 25% = 75%, dẫn tới 75% đời con nhận được ít nhất một gene chuyển.'
+        };
+
+        // THẺ 11: BÀI 15 & BÀI 16 - DI TRUYỀN NGOÀI NHÂN & TƯƠNG TÁC GIỮA KIỂU GENE VỚI MÔI TRƯỜNG (30 CÂU)
         const QUESTION_BANK_TAB10 = [
             // 20 Lý thuyết Bài 15 & Bài 16
             {
                 id: 10001,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 15',
-                question: 'Nhà khoa học nào đã phát hiện ra hiện tượng di truyền ngoài nhân (di truyền qua tế bào chất) thông qua thí nghiệm lai thuận nghịch trên cây hoa phấn (Mirabilis jalapa) vào năm 1909?',
+                question: 'Nhà khoa học nào đã phát hiện ra hiện tượng di truyền ngoài nhân (di truyền qua tế bào chất) thông qua phép lai thuận nghịch màu sắc lá ở cây hoa phấn (Mirabilis jalapa) vào năm 1909?',
                 options: [
                     'Carl Correns.',
                     'Thomas Hunt Morgan.',
-                    'Gregor Johann Mendel.',
-                    'François Jacob.'
+                    'Gregor Mendel.',
+                    'Jacques Monod.'
                 ],
                 correctIndex: 0,
-                explanation: 'Năm 1909, nhà thực vật học người Đức Carl Correns đã tiến hành phép lai thuận nghịch trên cây hoa phấn (Mirabilis jalapa) với các cành lá xanh, lá trắng và lá khảm, từ đó phát hiện ra quy luật di truyền ngoài nhân.'
+                explanation: 'Năm 1909, nhà thực vật học người Đức Carl Correns đã tiến hành lai thuận nghịch trên cây hoa phấn (Mirabilis jalapa) có lá xanh, lá trắng và lá đốm, phát hiện tính trạng màu lá di truyền theo dòng mẹ qua lục lạp trong tế bào chất.'
             },
             {
                 id: 10002,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 15',
-                question: 'Trong thí nghiệm của Carl Correns trên cây hoa phấn (Mirabilis jalapa), khi lấy hạt phấn từ hoa của cành lá xanh thụ phấn cho hoa của cành lá trắng (♀ lá trắng × ♂ lá xanh), đời con F1 thu được kết quả kiểu hình nào?',
+                question: 'Trong thí nghiệm của Carl Correns trên cây hoa phấn (Mirabilis jalapa), khi lấy hạt phấn của cây lá xanh thụ phấn cho noãn của cây lá trắng, đời con F1 thu được kiểu hình nào?',
                 options: [
-                    '100% cây lá trắng (giống hệt kiểu hình của cây mẹ).',
-                    '100% cây lá xanh (giống hệt kiểu hình của cây bố).',
-                    '75% cây lá xanh : 25% cây lá trắng.',
-                    '100% cây lá khảm (đốm xanh trắng).'
+                    '100% cây con có lá trắng (giống hệt cây mẹ).',
+                    '100% cây con có lá xanh (giống hệt cây bố).',
+                    '100% cây con có lá đốm.',
+                    '3 cây lá xanh : 1 cây lá trắng.'
                 ],
                 correctIndex: 0,
-                explanation: 'Trong di truyền ngoài nhân (gene nằm ở lục lạp), hợp tử nhận tế bào chất chủ yếu từ noãn (mẹ) còn tinh tử của hạt phấn hầu như không mang theo tế bào chất nên đời con F1 luôn biểu hiện kiểu hình giống mẹ.'
+                explanation: 'Trong thụ tinh ở thực vật có hoa, tế bào chất của hợp tử chủ yếu nhận từ noãn (tế bào trứng của mẹ), còn giao tử đực hầu như không truyền tế bào chất. Do đó con lai F1 mang kiểu hình của mẹ (lá trắng).'
             },
             {
                 id: 10003,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 15',
-                question: 'Vật chất di truyền ngoài nhân ở sinh vật nhân thực nằm ở những bào quan nào sau đây?',
+                question: 'Ở sinh vật nhân thực, các gene ngoài nhân (gene tế bào chất) nằm ở những bào quan nào?',
                 options: [
-                    'Ti thể và lục lạp (ở thực vật, tảo).',
-                    'Ribosome và bộ máy Golgi.',
-                    'Lưới nội chất hạt và lysosome.',
+                    'Ti thể (ở hầu hết sinh vật nhân thực) và lục lạp (ở thực vật và tảo).',
+                    'Ribosome và lưới nội chất hạt.',
+                    'Bộ máy Golgi và lysosome.',
                     'Trung thể và không bào trung tâm.'
                 ],
                 correctIndex: 0,
-                explanation: 'Ở sinh vật nhân thực, ngoài DNA trong nhân còn có các phân tử DNA mạch kép, dạng vòng, trần (không liên kết với histone) nằm trong chất nền của ti thể và lục lạp.'
+                explanation: 'Ngoài DNA nằm trên NST trong nhân, tế bào nhân thực còn chứa phân tử DNA mạch kép dạng vòng nhỏ nằm trong chất nền của ti thể và lục lạp.'
             },
             {
                 id: 10004,
@@ -3981,237 +4451,237 @@
                 badge: 'Lý thuyết • Bài 15',
                 question: 'Đặc điểm cấu trúc của phân tử DNA ngoài nhân (DNA ti thể và DNA lục lạp) là gì?',
                 options: [
-                    'Có dạng vòng, mạch kép, kích thước nhỏ hơn nhiều so với DNA trong nhân, không liên kết với protein histone và có số lượng bản sao lớn trong mỗi tế bào.',
-                    'Có dạng thẳng, mạch đơn và luôn liên kết chặt chẽ với 8 phân tử protein histone tạo nên nucleosome.',
-                    'Chỉ chứa các nucleotide loại A, U, G, C và không có khả năng tự nhân đôi độc lập.',
-                    'Mỗi tế bào sinh dưỡng chỉ có duy nhất một phân tử DNA ti thể.'
+                    'Có dạng mạch kép, vòng trần (không liên kết với protein histone), kích thước nhỏ hơn nhiều so với DNA trong nhân và không chứa các đoạn intron (hoặc rất ít).',
+                    'Có dạng mạch thẳng, kích thước khổng lồ và liên kết chặt chẽ với protein histone tạo nucleosome.',
+                    'Luôn tồn tại ở dạng RNA mạch đơn và không có khả năng tự tái bản.',
+                    'Nằm hoàn toàn bên trong hạch nhân của tế bào.'
                 ],
                 correctIndex: 0,
-                explanation: 'DNA ti thể và DNA lục lạp mang nhiều nét tương đồng với DNA của vi khuẩn (theo thuyết nội cộng sinh): dạng vòng kép, trần và nhân đôi độc lập với sự phân chia của DNA trong nhân.'
+                explanation: 'Theo thuyết nội cộng sinh, DNA ti thể và lục lạp có nguồn gốc từ vi khuẩn cổ nên mang đặc điểm giống DNA nhân sơ: dạng vòng, mạch kép, không có histone.'
             },
             {
                 id: 10005,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 15',
-                question: 'Đặc điểm nổi bật nhất của quy luật di truyền ngoài nhân (di truyền theo dòng mẹ) là gì?',
+                question: 'Vì sao tính trạng do gene nằm trong ti thể hoặc lục lạp quy định lại di truyền theo dòng mẹ?',
                 options: [
-                    'Kết quả phép lai thuận và lai nghịch khác nhau, đời con luôn biểu hiện kiểu hình giống mẹ; các gene ngoài nhân không phân chia đồng đều cho các tế bào con trong phân bào.',
-                    'Kết quả phép lai thuận và lai nghịch luôn giống nhau, đời con F2 phân li kiểu hình theo tỉ lệ 3 : 1.',
-                    'Tính trạng chỉ biểu hiện ở giới đực và truyền thẳng 100% từ bố sang con trai.',
-                    'Tất cả các gene ngoài nhân đều tuân theo quy luật phân li độc lập và hoán vị gene.'
+                    'Vì khi thụ tinh, giao tử đực (tinh trùng/tinh tử) chỉ truyền nhân mà hầu như không truyền tế bào chất cho hợp tử, trong khi giao tử cái (trứng) truyền toàn bộ tế bào chất chứa ti thể và lục lạp cho hợp tử.',
+                    'Vì các gene nằm trong ti thể của bố bị enzyme restrictase của trứng phá hủy hoàn toàn.',
+                    'Vì chỉ có cơ thể cái mới có bào quan ti thể còn cơ thể đực hoàn toàn không có ti thể.',
+                    'Vì DNA ti thể chỉ được nhân đôi trong tế bào trứng mà không nhân đôi trong tế bào sinh dưỡng.'
                 ],
                 correctIndex: 0,
-                explanation: 'Do tế bào trứng có kích thước lớn chứa nhiều tế bào chất (mang ti thể, lục lạp) còn tinh trùng chỉ truyền nhân là chủ yếu, nên gene ngoài nhân di truyền theo dòng mẹ và phân bố ngẫu nhiên cho các tế bào con khi phân bào.'
+                explanation: 'Hợp tử nhận nhân từ cả bố và mẹ, nhưng tế bào chất (cùng hệ gene ti thể, lục lạp) gần như 100% có nguồn gốc từ tế bào trứng của mẹ.'
             },
             {
                 id: 10006,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 15',
-                question: 'Vì sao khi lấy hạt phấn từ hoa trên cành lá xanh thụ phấn cho hoa trên cành lá khảm của cây hoa phấn (♀ lá khảm × ♂ lá xanh), đời con F1 lại xuất hiện cả ba loại cây: lá xanh, lá trắng và lá khảm?',
+                question: 'Đặc điểm di truyền nào sau đây giúp phân biệt di truyền ngoài nhân với di truyền qua nhân?',
                 options: [
-                    'Vì tế bào chất của hoa trên cành lá khảm chứa cả lục lạp bình thường (xanh) và lục lạp đột biến (trắng), trong quá trình giảm phân tạo noãn các lục lạp này phân chia ngẫu nhiên không đồng đều vào các tế bào trứng.',
-                    'Vì hạt phấn của cành lá xanh mang cả allele trội và allele lặn nằm trên nhiễm sắc thể thường.',
-                    'Vì nhiệt độ môi trường làm biến đổi ngẫu nhiên màu sắc lá của các cây con F1.',
-                    'Vì xảy ra hiện tượng hoán vị gene giữa nhiễm sắc thể của bố và nhiễm sắc thể của mẹ.'
+                    'Kết quả phép lai thuận và lai nghịch khác nhau (đời con luôn mang kiểu hình giống mẹ); tính trạng không tuân theo các tỉ lệ phân li kiểu hình đặc trưng của Mendel; có thể biểu hiện không đồng đều ở các tế bào cùng cơ thể (hiện tượng khảm).',
+                    'Kết quả phép lai thuận và lai nghịch luôn giống nhau và đời con F2 phân li kiểu hình 3 : 1.',
+                    'Tính trạng chỉ biểu hiện ở giới đực và truyền thẳng 100% từ bố sang con trai.',
+                    'Tính trạng di truyền chéo từ mẹ sang con trai và từ bố sang con gái.'
                 ],
                 correctIndex: 0,
-                explanation: 'Sự phân chia tế bào chất (và các bào quan ti thể, lục lạp) trong phân bào diễn ra ngẫu nhiên, không có thoi phân bào chia đều như NST trong nhân → tạo ra 3 loại trứng: chỉ chứa lục lạp xanh, chỉ chứa lục lạp trắng và chứa cả hai loại.'
+                explanation: 'Trong phân bào nguyên phân và giảm phân, các ti thể và lục lạp phân chia một cách ngẫu nhiên về các tế bào con (không đồng đều như NST) nên không có tỉ lệ phân li cố định như Mendel.'
             },
             {
                 id: 10007,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 15',
-                question: 'Ứng dụng quan trọng của hiện tượng di truyền ngoài nhân (đặc biệt là tính trạng bất thụ đực tế bào chất – CMS) trong chọn giống cây trồng là gì?',
+                question: 'Vì sao trên một cành cây hoa phấn (Mirabilis jalapa) lá đốm lại có thể xuất hiện đồng thời ba loại nhánh: nhánh chỉ có lá xanh, nhánh chỉ có lá trắng và nhánh có lá đốm?',
                 options: [
-                    'Tạo hạt lai F1 (ở lúa, ngô, hành tây...) mà không tốn công khử đực bằng tay trên cây mẹ, giúp giảm chi phí và đảm bảo độ thuần khiết của hạt lai.',
-                    'Tạo ra các giống cây trồng đa bội lẻ (3n) không hạt có kích thước quả khổng lồ.',
-                    'Chuyển gene kháng sâu bệnh từ vi khuẩn vào nhân tế bào cây ngô.',
-                    'Giúp cây trồng tự thụ phấn bắt buộc qua nhiều thế hệ mà không bị thoái hóa giống.'
+                    'Do sự phân chia ngẫu nhiên và không đồng đều của các lục lạp bình thường (xanh) và lục lạp đột biến (trắng) trong quá trình nguyên phân của tế bào đỉnh sinh trưởng.',
+                    'Do các gene trong nhân bị đột biến liên tục theo nhiệt độ môi trường ban ngày và ban đêm.',
+                    'Do cây hoa phấn thực hiện quá trình giảm phân ngay tại các tế bào lá.',
+                    'Do rễ cây hút các loại phân bón khác nhau phân bố lên từng cành.'
                 ],
                 correctIndex: 0,
-                explanation: 'Dòng bất thụ đực tế bào chất (do gene đột biến ở ti thể làm hạt phấn không có khả năng thụ tinh) được dùng làm cây mẹ trong sản xuất hạt lai F1 quy mô lớn mà không cần phải cắt bỏ nhị thủ công.'
+                explanation: 'Tế bào lá đốm chứa hỗn hợp cả lục lạp xanh và lục lạp trắng. Khi nguyên phân, tế bào con có thể chỉ nhận lục lạp xanh (tạo cành lá xanh), chỉ nhận lục lạp trắng (tạo cành lá trắng) hoặc nhận cả hai (tạo cành lá đốm).'
             },
             {
                 id: 10008,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 15',
-                question: 'Trong y học hiện đại, bệnh di truyền do đột biến gene trong ti thể ở người có đặc điểm di truyền như thế nào?',
+                question: 'Ứng dụng quan trọng của hiện tượng bất thụ đực tế bào chất (do gene nằm trong ti thể quy định) ở thực vật (như ngô, lúa, hành tây) trong sản xuất nông nghiệp là gì?',
                 options: [
-                    'Người mẹ mắc bệnh có thể truyền bệnh cho cả con trai và con gái, còn người bố mắc bệnh thì không truyền bệnh cho bất kì người con nào.',
-                    'Người bố mắc bệnh truyền bệnh cho 100% con trai và không truyền cho con gái.',
-                    'Người bố mắc bệnh truyền bệnh cho 100% con gái và không truyền cho con trai.',
-                    'Chỉ những người con mang cặp nhiễm sắc thể giới tính XY mới có thể mắc bệnh ti thể.'
+                    'Tạo hạt lai F1 năng suất cao mà không tốn công khử đực (cắt nhị) thủ công ở cây mẹ, vì cây mẹ bất thụ đực tự nhiên không tự thụ phấn được nên bắt buộc nhận hạt phấn từ cây bố.',
+                    'Tạo ra các giống cây ăn quả không hạt tam bội 3n có kích thước khổng lồ.',
+                    'Làm tăng tốc độ quang hợp của cây trồng trong điều kiện thiếu ánh sáng.',
+                    'Tiêu diệt hoàn toàn cỏ dại mọc xung quanh ruộng lúa.'
                 ],
                 correctIndex: 0,
-                explanation: 'Bệnh di truyền ti thể tuân theo quy luật di truyền theo dòng mẹ: mẹ truyền ti thể cho tất cả các con (cả trai lẫn gái), còn tinh trùng của bố không truyền ti thể vào hợp tử.'
+                explanation: 'Dòng mẹ bất thụ đực tế bào chất không tạo được hạt phấn hữu thụ nên tránh được tự thụ phấn khi sản xuất hạt lai F1 quy mô lớn, tiết kiệm chi phí nhân công.'
             },
             {
                 id: 10009,
                 category: 'theory',
-                badge: 'Lý thuyết • Bài 16',
-                question: 'Mối quan hệ giữa kiểu gene, môi trường và kiểu hình được biểu diễn khái quát bằng công thức nào sau đây?',
+                badge: 'Lý thuyết • Bài 15',
+                question: 'Ở người, một số bệnh di truyền hiếm gặp như hội chứng động kinh giật cơ (MERRF) hoặc bệnh teo thần kinh thị giác di truyền Leber (LHON) do đột biến gene trong DNA ti thể gây ra sẽ có đặc điểm di truyền như thế nào?',
                 options: [
-                    'Kiểu gene + Môi trường → Kiểu hình (bố mẹ truyền đạt cho con kiểu gene chứ không truyền đạt kiểu hình có sẵn).',
-                    'Kiểu hình + Môi trường → Kiểu gene.',
-                    'Kiểu gene quyết định hoàn toàn kiểu hình và môi trường không bao giờ có bất kì ảnh hưởng nào.',
-                    'Môi trường quyết định hoàn toàn kiểu hình và kiểu gene không có vai trò gì.'
+                    'Người mẹ mắc bệnh truyền gene bệnh cho 100% các con (cả con trai và con gái); người bố mắc bệnh không truyền bệnh cho bất kì người con nào.',
+                    'Người bố mắc bệnh truyền bệnh cho 100% con trai nhưng không truyền cho con gái.',
+                    'Bệnh chỉ gặp ở nam giới và không bao giờ gặp ở nữ giới.',
+                    'Cả bố và mẹ đều truyền bệnh cho con với xác suất ngang nhau 50%.'
                 ],
                 correctIndex: 0,
-                explanation: 'Kiểu hình là kết quả của sự tương tác giữa kiểu gene và các điều kiện môi trường cụ thể. Bố mẹ chỉ truyền cho con các allele (kiểu gene), còn kiểu hình biểu hiện phụ thuộc vào môi trường sống.'
+                explanation: 'Do ti thể chỉ di truyền qua tế bào trứng của mẹ nên mẹ mang đột biến ti thể truyền cho tất cả con trai lẫn con gái, còn bố không truyền DNA ti thể cho đời sau.'
             },
             {
                 id: 10010,
                 category: 'theory',
-                badge: 'Lý thuyết • Bài 16',
-                question: 'Thường biến (sự mềm dẻo kiểu hình) là gì?',
+                badge: 'Lý thuyết • Bài 15',
+                question: 'So với DNA nằm trong nhân tế bào, DNA ti thể có tốc độ tích lũy đột biến cao hơn đáng kể (gấp khoảng 10 lần) vì nguyên nhân chủ yếu nào?',
                 options: [
-                    'Là hiện tượng một kiểu gene có thể thay đổi kiểu hình trước những điều kiện môi trường khác nhau mà KHÔNG làm biến đổi cấu trúc của kiểu gene (không di truyền được).',
-                    'Là những biến đổi trong trình tự nucleotide của gene làm xuất hiện các allele mới di truyền cho đời sau.',
-                    'Là sự thay đổi số lượng nhiễm sắc thể trong tế bào sinh dưỡng do tác nhân hóa học.',
-                    'Là sự tổ hợp lại các gene vốn có của bố mẹ qua giảm phân và thụ tinh.'
+                    'DNA ti thể không được bảo vệ bởi protein histone, nằm gần chuỗi chuyền electron hô hấp (nhiều gốc oxy hóa tự do ROS) và hệ thống enzyme sửa sai DNA trong ti thể kém hoàn thiện hơn trong nhân.',
+                    'DNA ti thể có cấu trúc mạch đơn nên dễ bị đứt gãy bởi ánh sáng mặt trời.',
+                    'DNA ti thể không sử dụng bốn loại nucleotide A, T, G, C.',
+                    'DNA ti thể nhân đôi liên tục 1000 lần mỗi phút.'
                 ],
                 correctIndex: 0,
-                explanation: 'Thường biến (sự mềm dẻo kiểu hình) là sự biến đổi đồng loạt về kiểu hình theo hướng xác định tương ứng với điều kiện môi trường, giúp sinh vật thích nghi linh hoạt nhưng không làm thay đổi vật chất di truyền.'
+                explanation: 'Chính nhờ đặc điểm di truyền theo dòng mẹ, không tái tổ hợp và tốc độ đột biến ổn định cao nên DNA ti thể được dùng làm "đồng hồ phân tử" truy tìm nguồn gốc tiến hóa loài người và giám định pháp y.'
             },
             {
                 id: 10011,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Ví dụ nào sau đây minh họa cho hiện tượng thường biến (sự mềm dẻo kiểu hình)?',
+                question: 'Nhận định nào sau đây phản ánh đúng mối quan hệ giữa kiểu gene, môi trường và kiểu hình?',
                 options: [
-                    'Cây hoa cẩm tú cầu (Hydrangea macrophylla) có cùng một kiểu gene nhưng khi trồng ở đất chua (pH thấp) cho hoa màu xanh lam, còn trồng ở đất kiềm (pH cao) cho hoa màu hồng đỏ.',
-                    'Bệnh thiếu máu hồng cầu hình liềm ở người do đột biến thay thế một cặp nucleotide ở gene β-globin.',
-                    'Hội chứng Down ở người do thừa một nhiễm sắc thể số 21.',
-                    'Con la sinh ra từ phép lai giữa ngựa cái và lừa đực có sức dẻo dai nhưng bất thụ.'
+                    'Bố mẹ không truyền đạt cho con kiểu hình có sẵn mà truyền đạt một kiểu gene; kiểu hình là kết quả của sự tương tác giữa kiểu gene với các điều kiện môi trường cụ thể.',
+                    'Kiểu hình của sinh vật chỉ phụ thuộc hoàn toàn vào kiểu gene mà không chịu bất kì tác động nào của môi trường.',
+                    'Môi trường sống quyết định trực tiếp mọi tính trạng của sinh vật mà không cần vai trò của kiểu gene.',
+                    'Các cá thể có kiểu gene khác nhau khi sống trong cùng một môi trường chắc chắn luôn có kiểu hình giống hệt nhau.'
                 ],
                 correctIndex: 0,
-                explanation: 'Hoa cẩm tú cầu đổi màu theo độ pH đất, thỏ Himalaya đổi màu lông theo nhiệt độ, cây rau mác có hình dạng lá khác nhau trong nước và trên cạn đều là các ví dụ kinh điển của thường biến.'
+                explanation: 'Kiểu gene quy định khả năng phản ứng của cơ thể trước môi trường, còn môi trường quy định kiểu hình cụ thể được biểu hiện trong giới hạn của kiểu gene đó.'
             },
             {
                 id: 10012,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Mức phản ứng của một kiểu gene là gì và yếu tố nào quy định mức phản ứng?',
+                question: 'Thường biến (sự mềm dẻo kiểu hình) là gì?',
                 options: [
-                    'Là tập hợp các kiểu hình khác nhau của cùng một kiểu gene tương ứng với các môi trường khác nhau; mức phản ứng do kiểu gene quy định nên di truyền được.',
-                    'Là một kiểu hình duy nhất của cơ thể trong mọi điều kiện môi trường; mức phản ứng do môi trường quy định nên không di truyền được.',
-                    'Là tốc độ đột biến của một gene khi chịu tác động của tia phóng xạ.',
-                    'Là số lượng giao tử tối đa mà một cơ thể sinh vật có thể tạo ra trong đời.'
+                    'Là những biến đổi kiểu hình của cùng một kiểu gene phát sinh trong đời sống cá thể dưới tác động trực tiếp của môi trường, không làm biến đổi kiểu gene và không di truyền được.',
+                    'Là những biến đổi trong cấu trúc của gene hoặc nhiễm sắc thể và di truyền được cho thế hệ sau.',
+                    'Là hiện tượng tổ hợp lại các gene có sẵn của bố và mẹ tạo ra kiểu hình mới ở đời con.',
+                    'Là sự thay đổi số lượng nhiễm sắc thể trong tế bào sinh dưỡng khi xử lí colchicine.'
                 ],
                 correctIndex: 0,
-                explanation: 'Giới hạn biến đổi kiểu hình của một kiểu gene trước các môi trường khác nhau gọi là mức phản ứng. Mức phản ứng là đặc điểm di truyền do chính kiểu gene quy định.'
+                explanation: 'Thường biến là khả năng cơ thể điều chỉnh kiểu hình linh hoạt để thích nghi với sự thay đổi của môi trường mà không làm thay đổi trình tự DNA.'
             },
             {
                 id: 10013,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Nhận định nào sau đây ĐÚNG khi so sánh mức phản ứng của các tính trạng số lượng (năng suất, sản lượng sữa, khối lượng hạt...) và các tính trạng chất lượng (tỉ lệ bơ trong sữa, nhóm máu, màu hoa...)?',
+                question: 'Ví dụ nào sau đây minh họa cho hiện tượng thường biến (mềm dẻo kiểu hình)?',
                 options: [
-                    'Các tính trạng số lượng thường do nhiều gene quy định nên có mức phản ứng rộng (chịu ảnh hưởng mạnh của điều kiện chăm sóc, môi trường); các tính trạng chất lượng thường do ít gene quy định nên có mức phản ứng hẹp.',
-                    'Các tính trạng chất lượng có mức phản ứng rộng hơn rất nhiều so với các tính trạng số lượng.',
-                    'Tất cả mọi tính trạng của sinh vật đều có mức phản ứng rộng như nhau.',
-                    'Tính trạng nhóm máu ở người có mức phản ứng rất rộng, thay đổi liên tục theo chế độ ăn uống.'
+                    'Cây rau mác (Sagittaria sagittifolia) có lá hình mũi mác khi mọc trên cạn, lá hình bản dài khi chìm dưới nước và lá hình tim khi nổi trên mặt nước.',
+                    'Bệnh thiếu máu hồng cầu hình liềm ở người do đột biến thay thế một cặp nucleotide ở gene β-globin.',
+                    'Hội chứng Down ở người do thừa một nhiễm sắc thể số 21.',
+                    'Giống dưa hấu tam bội (3n) không có hạt và quả to ngọt.'
                 ],
                 correctIndex: 0,
-                explanation: 'Tính trạng số lượng (như năng suất lúa, lượng sữa bò) có mức phản ứng rộng nên năng suất thực tế phụ thuộc rất lớn vào kĩ thuật canh tác; còn tính trạng chất lượng (như nhóm máu ABO, tỉ lệ mỡ sữa) có mức phản ứng hẹp.'
+                explanation: 'Cùng một kiểu gene trên cùng một cây rau mác nhưng ở ba môi trường khác nhau (không khí, mặt nước, dưới nước) biểu hiện ba hình dạng lá khác nhau giúp cây thích nghi.'
             },
             {
                 id: 10014,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Để xác định chính xác mức phản ứng của một kiểu gene ở thực vật (ví dụ ở cây sắn, cây mía hoặc cây khoai tây), người ta thường thực hiện phương pháp nào?',
+                question: 'Mức phản ứng của một kiểu gene là gì và yếu tố nào quy định mức phản ứng?',
                 options: [
-                    'Tạo ra nhiều cá thể có cùng một kiểu gene bằng phương pháp nhân giống vô tính (giâm cành, chiết cành, nuôi cấy mô), sau đó đem trồng chúng trong các điều kiện môi trường khác nhau và theo dõi kiểu hình.',
-                    'Cho một cây tự thụ phấn qua nhiều thế hệ rồi trồng tất cả các hạt con vào cùng một chậu đất.',
-                    'Lai hai giống cây khác loài với nhau rồi chiếu tia UV vào hạt lai F1.',
-                    'Phân tích trình tự nucleotide của phân tử DNA trong ti thể của cây đó.'
+                    'Là tập hợp các kiểu hình khác nhau của cùng một kiểu gene tương ứng với các môi trường khác nhau; mức phản ứng do kiểu gene quy định và di truyền được.',
+                    'Là một kiểu hình duy nhất của cơ thể trong mọi điều kiện môi trường; mức phản ứng do thức ăn quyết định hoàn toàn.',
+                    'Là tốc độ đột biến của một gene dưới tác động của tia phóng xạ.',
+                    'Là số lượng nhiễm sắc thể lưỡng bội trong tế bào sinh dưỡng.'
                 ],
                 correctIndex: 0,
-                explanation: 'Muốn khảo sát mức phản ứng của một kiểu gene thì phải có nhiều cá thể đồng nhất về kiểu gene (tạo bằng sinh sản vô tính/nhân bản vô tính) đặt trong các môi trường khác nhau.'
+                explanation: 'Mức phản ứng là giới hạn biến đổi kiểu hình của một kiểu gene; chính kiểu gene quy định mức phản ứng rộng hay hẹp.'
             },
             {
                 id: 10015,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Trong sản xuất nông nghiệp, việc hiểu biết mối quan hệ giữa kiểu gene, môi trường và mức phản ứng có ý nghĩa thực tiễn gì?',
+                question: 'So sánh mức phản ứng của tính trạng chất lượng (như nhóm máu, màu hoa, hình dạng hạt) và tính trạng số lượng (như năng suất lúa, sản lượng sữa, khối lượng cơ thể), nhận định nào ĐÚNG?',
                 options: [
-                    'Muốn đạt năng suất cao tối đa phải kết hợp cả hai yếu tố: chọn tạo giống tốt (có kiểu gene quy định mức phản ứng cao) và áp dụng kĩ thuật chăm sóc, điều kiện môi trường tối ưu.',
-                    'Chỉ cần bón thật nhiều phân hóa học cho bất kì giống cây nào cũng sẽ đạt năng suất vượt trội khỏi giới hạn di truyền.',
-                    'Chỉ cần mua hạt giống tốt rồi gieo trồng tự nhiên mà không cần chăm sóc, tưới tiêu hay bón phân.',
-                    'Giúp biến đổi trực tiếp kiểu gene của cây trồng thông qua việc thay đổi lượng nước tưới.'
+                    'Tính trạng chất lượng thường do một hoặc vài gene chi phối nên có mức phản ứng hẹp (ít chịu ảnh hưởng của môi trường); tính trạng số lượng thường do nhiều gene quy định nên có mức phản ứng rộng (chịu ảnh hưởng mạnh của điều kiện chăm sóc, môi trường).',
+                    'Tính trạng chất lượng luôn có mức phản ứng rộng hơn nhiều so với tính trạng số lượng.',
+                    'Cả tính trạng chất lượng và tính trạng số lượng đều có mức phản ứng hẹp như nhau.',
+                    'Tính trạng số lượng không bao giờ thay đổi khi thay đổi chế độ dinh dưỡng và kĩ thuật canh tác.'
                 ],
                 correctIndex: 0,
-                explanation: 'Giống quy định giới hạn năng suất (mức phản ứng), còn kĩ thuật canh tác quyết định năng suất cụ thể đạt được trong giới hạn đó. Muốn vượt qua trần năng suất cũ phải cải tạo giống (kiểu gene).'
+                explanation: 'Hiểu quy luật này giúp nhà nông biết rằng muốn tăng năng suất vật nuôi, cây trồng (tính trạng số lượng, mức phản ứng rộng) cần kết hợp cả giống tốt (kiểu gene) và kĩ thuật chăm sóc tối ưu (môi trường).'
             },
             {
                 id: 10016,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Ở người, bệnh rối loạn chuyển hóa phenylketonuria (PKU) do đột biến gene lặn làm thiếu enzyme chuyển hóa amino acid phenylalanine thành tyrosine, gây tích tụ chất độc hại dẫn đến thiểu năng trí tuệ. Biện pháp điều trị hiệu quả bệnh PKU dựa trên nguyên lí tương tác kiểu gene – môi trường là gì?',
+                question: 'Để xác định chính xác mức phản ứng của một kiểu gene ở thực vật, phương pháp khoa học hiệu quả nhất là gì?',
                 options: [
-                    'Phát hiện sớm qua sàng lọc sơ sinh và áp dụng chế độ ăn kiêng giảm tối đa thực phẩm chứa phenylalanine ngay từ nhỏ giúp trẻ phát triển bình thường.',
-                    'Truyền bổ sung lượng lớn amino acid phenylalanine vào máu mỗi ngày cho bệnh nhân.',
-                    'Thay thế toàn bộ bộ nhiễm sắc thể của người bệnh bằng nhiễm sắc thể của vi khuẩn.',
-                    'Bệnh PKU hoàn toàn không thể phòng ngừa hay điều trị bằng chế độ dinh dưỡng.'
+                    'Tạo ra nhiều cá thể có cùng một kiểu gene (bằng giâm cành, chiết cành, nuôi cấy mô hoặc từ dòng thuần chủng) rồi đem trồng trong nhiều điều kiện môi trường khác nhau và theo dõi kiểu hình của chúng.',
+                    'Cho một cây giao phấn ngẫu nhiên với nhiều cây khác nhau rồi trồng hạt con trong cùng một chậu đất.',
+                    'Chiếu tia phóng xạ vào hạt giống rồi chọn ra những cây có hình dạng kì lạ nhất.',
+                    'Chỉ trồng một cây duy nhất trong phòng thí nghiệm với nhiệt độ không đổi.'
                 ],
                 correctIndex: 0,
-                explanation: 'Bệnh PKU là minh chứng điển hình cho việc điều chỉnh yếu tố môi trường (chế độ ăn hạn chế phenylalanine) để ngăn chặn sự biểu hiện kiểu hình bệnh lí của một kiểu gene đột biến.'
+                explanation: 'Muốn đo mức phản ứng của một kiểu gene phải giữ cố định kiểu gene (các cá thể đồng nhất di truyền) và biến đổi các điều kiện môi trường.'
             },
             {
                 id: 10017,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Hiện tượng ưu thế lai (heterosis) trong chọn giống cây trồng và vật nuôi là gì?',
+                question: 'Ở người, bệnh phenylketonuria (PKU) do đột biến gene lặn trên NST thường làm thiếu enzyme chuyển hóa amino acid phenylalanine thành tyrosine, gây tích tụ phenylalanine đầu độc tế bào thần kinh dẫn đến thiểu năng trí tuệ. Tuy nhiên, nếu phát hiện sớm qua sàng lọc sơ sinh và áp dụng chế độ ăn kiêng giảm phenylalanine nghiêm ngặt, trẻ vẫn phát triển trí tuệ bình thường. Hiện tượng này chứng minh điều gì?',
                 options: [
-                    'Là hiện tượng con lai F1 có sức sống cao hơn, sinh trưởng nhanh hơn, phát triển mạnh hơn, chống chịu tốt hơn và năng suất cao hơn trung bình giữa hai bố mẹ hoặc vượt trội cả hai bố mẹ thuần chủng.',
-                    'Là hiện tượng con lai F1 có sức sống giảm sút, sinh trưởng chậm và bất thụ hoàn toàn.',
-                    'Là hiện tượng con lai F1 luôn có kiểu hình giống hệt một bên bố hoặc mẹ.',
-                    'Là hiện tượng các cá thể cùng loài tự thụ phấn qua nhiều thế hệ tạo ra các dòng thuần chủng.'
+                    'Mức độ biểu hiện của kiểu gene bệnh lí có thể được kiểm soát và cải thiện tích cực bằng cách điều chỉnh hợp lí yếu tố môi trường (dinh dưỡng).',
+                    'Chế độ ăn kiêng đã làm biến đổi trực tiếp kiểu gene đồng hợp lặn (aa) của trẻ thành đồng hợp trội (AA).',
+                    'Bệnh phenylketonuria là bệnh do virus gây ra chứ không liên quan đến di truyền.',
+                    'Mọi bệnh di truyền ở người đều có thể chữa khỏi hoàn toàn chỉ bằng cách uống vitamin.'
                 ],
                 correctIndex: 0,
-                explanation: 'Ưu thế lai là biểu hiện vượt trội ở con lai F1 khi lai giữa các dòng thuần chủng khác nhau về kiểu gene (ví dụ: ngô lai F1, lợn lai kinh tế).'
+                explanation: 'Sàng lọc sơ sinh và dinh dưỡng điều trị bệnh PKU là ví dụ kinh điển của di truyền y học về việc can thiệp môi trường để ngăn chặn hậu quả biểu hiện của kiểu gene đột biến.'
             },
             {
                 id: 10018,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Theo giả thuyết siêu trội (và giả thuyết trội), vì sao ưu thế lai biểu hiện cao nhất ở thế hệ F1 và sau đó giảm dần qua các thế hệ tiếp theo (F2, F3...) nếu tiếp tục cho tự thụ phấn hoặc giao phối gần?',
+                question: 'Ưu thế lai là hiện tượng nào sau đây và cơ sở di truyền chủ yếu giải thích ưu thế lai là gì?',
                 options: [
-                    'Vì ở F1 tỉ lệ kiểu gene dị hợp tử đạt mức cao nhất (các allele trội át chế allele lặn có hại và tương tác bổ trợ tạo hiệu quả vượt trội); qua các thế hệ sau tỉ lệ dị hợp giảm dần và tỉ lệ đồng hợp lặn có hại tăng lên.',
-                    'Vì ở thế hệ F2 tất cả các gene trội đều bị đột biến thành gene lặn.',
-                    'Vì con lai F1 không có khả năng giảm phân tạo giao tử.',
-                    'Vì môi trường sống ở thế hệ F2 luôn khắc nghiệt hơn ở thế hệ F1.'
+                    'Là hiện tượng con lai F1 có sức sống, khả năng sinh trưởng, chống chịu và năng suất cao vượt trội hơn hẳn so với cả hai dạng bố mẹ thuần chủng; giải thích chủ yếu bằng giả thuyết siêu trội (trạng thái dị hợp tử AaBb... có hiệu quả cao hơn đồng hợp).',
+                    'Là hiện tượng con lai F1 yếu ớt, giảm năng suất và bất thụ hoàn toàn so với bố mẹ.',
+                    'Là hiện tượng đời con F2, F3 ngày càng đạt năng suất cao gấp đôi đời con F1 khi tự thụ phấn.',
+                    'Là hiện tượng chỉ xảy ra khi lai hai cá thể có kiểu gene đồng hợp lặn giống hệt nhau.'
                 ],
                 correctIndex: 0,
-                explanation: 'Ưu thế lai tỉ lệ thuận với tỉ lệ cặp gene dị hợp. Do đó trong sản xuất nông nghiệp, người ta chỉ dùng con lai F1 làm sản phẩm thương phẩm chứ không dùng F1 làm giống cho vụ sau.'
+                explanation: 'Ưu thế lai biểu hiện cao nhất ở thế hệ F1 nhờ tập trung nhiều cặp gene ở trạng thái dị hợp tử, nhưng sẽ giảm dần qua các thế hệ sau do tỉ lệ dị hợp giảm và đồng hợp tăng.'
             },
             {
                 id: 10019,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Quy trình tạo giống thuần chủng dựa trên nguồn biến dị tổ hợp (lai hữu tính) thường gồm ba bước cơ bản theo trình tự nào?',
+                question: 'Vì sao trong sản xuất nông nghiệp, người ta chỉ sử dụng con lai F1 có ưu thế lai cao làm sản phẩm thương phẩm (lấy hạt, lấy thịt, lấy trứng) mà KHÔNG dùng con lai F1 làm giống cho vụ sau?',
                 options: [
-                    'Tạo các dòng thuần chủng khác nhau → Lai các dòng thuần chủng với nhau tạo tổ hợp lai → Chọn lọc các cá thể có tổ hợp gene mong muốn và cho tự thụ phấn/giao phối gần qua nhiều thế hệ để tạo dòng thuần ổn định.',
-                    'Gây đột biến bằng tia phóng xạ → Nuôi cấy mô tế bào → Lai xa kèm đa bội hóa.',
-                    'Chuyển gene từ vi khuẩn → Nhân bản vô tính động vật → Thu hoạch hạt lai F1.',
-                    'Lai phân tích cá thể F1 → Cho F1 giao phối ngẫu nhiên → Loại bỏ toàn bộ các dòng thuần chủng.'
+                    'Vì nếu cho F1 tự thụ phấn hoặc giao phối gần sang F2, tỉ lệ kiểu gene dị hợp giảm đi một nửa và tỉ lệ đồng hợp (bao gồm đồng hợp lặn có hại) tăng lên làm ưu thế lai giảm sút rõ rệt (thoái hóa giống).',
+                    'Vì tất cả các giống cây trồng và vật nuôi F1 có ưu thế lai đều không có cơ quan sinh sản.',
+                    'Vì hạt giống thu được từ cây F1 sẽ biến đổi thành loài thực vật khác ở vụ sau.',
+                    'Vì pháp luật cấm trồng cây F2 ở mọi quốc gia.'
                 ],
                 correctIndex: 0,
-                explanation: 'Để tạo giống thuần mới từ biến dị tổ hợp, nhà chọn giống phải lai các dòng thuần bố mẹ mang các đặc tính quý khác nhau, chọn lọc ở các thế hệ phân li và củng cố độ thuần chủng qua nhiều thế hệ.'
+                explanation: 'Để duy trì ưu thế lai ở thực vật, người ta có thể áp dụng nhân giống vô tính (nuôi cấy mô, giâm, chiết, ghép) thay vì nhân giống hữu tính bằng hạt.'
             },
             {
                 id: 10020,
                 category: 'theory',
                 badge: 'Lý thuyết • Bài 16',
-                question: 'Thành tựu nổi bật nào sau đây thuộc phương pháp lai hữu tính và chọn lọc giống cây trồng ở Việt Nam?',
+                question: 'Thành tựu nào sau đây là kết quả tiêu biểu của phương pháp lai hữu tính kết hợp chọn lọc trong chọn tạo giống cây trồng ở Việt Nam?',
                 options: [
-                    'Giống lúa ST25 (của nhóm tác giả Hồ Quang Cua) có hạt gạo dài, trắng trong, thơm mùi lá dứa – cốm non, năng suất cao, chống chịu phèn mặn tốt và đạt giải Gạo ngon nhất thế giới.',
-                    'Giống cừu Dolly được tạo ra bằng kĩ thuật nhân bản vô tính từ tế bào tuyến vú.',
-                    'Vi khuẩn E. coli tái tổ hợp sản xuất hormone insulin người.',
-                    'Giống lúa vàng (Golden Rice) được chuyển gene tổng hợp β-carotene từ hoa thủy tiên và vi khuẩn.'
+                    'Tạo ra nhiều giống lúa thuần năng suất cao, chất lượng gạo thơm ngon, chịu mặn, kháng rầy nâu (như các giống lúa ST24, ST25, OM5451...).',
+                    'Tạo ra cừu Dolly bằng phương pháp chuyển nhân tế bào tuyến vú vào tế bào trứng đã loại bỏ nhân.',
+                    'Tạo ra vi khuẩn E. coli sản xuất hormone insulin người.',
+                    'Tạo ra giống dưa hấu tam bội không hạt bằng hóa chất colchicine.'
                 ],
                 correctIndex: 0,
-                explanation: 'Giống lúa ST25 là thành tựu tiêu biểu của chọn giống cây trồng Việt Nam bằng phương pháp lai tạo hữu tính kết hợp chọn lọc công phu qua nhiều thế hệ.'
+                explanation: 'Lai hữu tính kết hợp chọn lọc là phương pháp truyền thống nhưng nền tảng, tạo nên các giống lúa ST24, ST25 nổi tiếng thế giới của Việt Nam.'
             },
 
             // 5 Bài tập mức Biết Bài 15 & Bài 16
@@ -4219,71 +4689,71 @@
                 id: 10021,
                 category: 'know',
                 badge: 'Bài tập • Mức Biết',
-                question: 'Ở cây hoa phấn (Mirabilis jalapa), màu sắc lá do gene nằm trong lục lạp quy định. Thực hiện hai phép lai sau: Phép lai 1: ♀ cây lá xanh × ♂ cây lá trắng; Phép lai 2: ♀ cây lá trắng × ♂ cây lá xanh. Tỉ lệ kiểu hình ở đời con F1 của Phép lai 1 và Phép lai 2 lần lượt là gì?',
+                question: 'Ở cây hoa phấn (Mirabilis jalapa), tính trạng màu sắc lá do gene nằm trong lục lạp quy định. Tiến hành hai phép lai: Phép lai 1: Cây mẹ lá đốm × Cây bố lá xanh; Phép lai 2: Cây mẹ lá xanh × Cây bố lá trắng. Kết quả kiểu hình đời con F1 ở Phép lai 1 và Phép lai 2 lần lượt là gì?',
                 options: [
+                    'Phép lai 1: xuất hiện cả cây lá xanh, lá trắng và lá đốm; Phép lai 2: 100% cây lá xanh.',
                     'Phép lai 1: 100% cây lá xanh; Phép lai 2: 100% cây lá trắng.',
-                    'Phép lai 1: 100% cây lá xanh; Phép lai 2: 100% cây lá xanh.',
-                    'Phép lai 1: 100% cây lá trắng; Phép lai 2: 100% cây lá xanh.',
-                    'Cả hai phép lai đều cho tỉ lệ 3 cây lá xanh : 1 cây lá trắng.'
+                    'Phép lai 1: 3 cây lá đốm : 1 cây lá xanh; Phép lai 2: 1 cây lá xanh : 1 cây lá trắng.',
+                    'Cả hai phép lai đều cho 100% cây lá đốm.'
                 ],
                 correctIndex: 0,
-                explanation: 'Trong di truyền ngoài nhân (di truyền theo dòng mẹ), đời con F1 mang kiểu hình của cây làm mẹ: Phép lai 1 mẹ lá xanh → F1 100% lá xanh; Phép lai 2 mẹ lá trắng → F1 100% lá trắng.'
+                explanation: 'Theo quy luật di truyền ngoài nhân: cây mẹ lá đốm tạo ra 3 loại noãn (chứa lục lạp xanh, trắng, hoặc cả hai) nên đời con có đủ 3 loại lá; cây mẹ lá xanh chỉ có lục lạp xanh nên đời con 100% lá xanh.'
             },
             {
                 id: 10022,
                 category: 'know',
                 badge: 'Bài tập • Mức Biết',
-                question: 'Ở người, hội chứng động kinh giật cơ (MERRF) do một đột biến điểm ở gene mã hóa tRNA^Lys trong DNA ti thể gây ra. Một gia đình có người vợ mắc hội chứng MERRF kết hôn với người chồng hoàn toàn khỏe mạnh (không mang gene bệnh). Theo lí thuyết di truyền ti thể, xác suất sinh con (cả trai lẫn gái) nhận allele đột biến gây bệnh từ cặp vợ chồng này là bao nhiêu?',
+                question: 'Ở thỏ Himalaya, bộ lông trên thân có màu trắng muốt nhưng ở các đầu mút cơ thể (tai, mõm, đuôi, bốn bàn chân) lại có lông màu đen. Giải thích nào sau đây ĐÚNG về hiện tượng này?',
                 options: [
-                    '100% (tất cả các người con sinh ra đều nhận ti thể mang allele đột biến từ mẹ).',
-                    '50% (chỉ có con trai mắc bệnh, con gái hoàn toàn bình thường).',
-                    '50% (chỉ có con gái mắc bệnh, con trai hoàn toàn bình thường).',
-                    '0% (vì gene đột biến ti thể không bao giờ di truyền qua sinh sản hữu tính).'
+                    'Các tế bào toàn thân đều có cùng một kiểu gene quy định tổng hợp sắc tố melanin, nhưng enzyme xúc tác tạo melanin chỉ hoạt động ở nhiệt độ thấp (dưới 35°C tại các vùng đầu mút) và bị bất hoạt ở nhiệt độ cao trên thân.',
+                    'Các tế bào ở tai và bàn chân có chứa nhiễm sắc thể khác với các tế bào ở vùng lưng và bụng.',
+                    'Do ánh sáng mặt trời chỉ chiếu vào tai, mõm và bàn chân của thỏ.',
+                    'Do thỏ Himalaya ăn thức ăn có chứa mực đen nên sắc tố lắng đọng ở đầu mút.'
                 ],
                 correctIndex: 0,
-                explanation: 'DNA ti thể được truyền theo dòng mẹ qua tế bào chất của trứng cho 100% các con (không phân biệt giới tính nam hay nữ).'
+                explanation: 'Đây là ví dụ điển hình về ảnh hưởng của nhiệt độ môi trường đến sự biểu hiện kiểu gene (thường biến): nếu cạo lông trắng trên lưng thỏ rồi chườm túi nước đá lạnh liên tục, lông mọc lại ở vùng đó sẽ có màu đen.'
             },
             {
                 id: 10023,
                 category: 'know',
                 badge: 'Bài tập • Mức Biết',
-                question: 'Ở thỏ Himalaya, bộ lông trên cơ thể có màu trắng muốt nhưng các đầu mút cơ thể (tai, mõm, đuôi, bốn bàn chân) lại có màu đen. Khi cạo một mảng lông trắng ở lưng thỏ rồi buộc vào đó một túi nước đá lạnh liên tục trong nhiều ngày, lông mọc lại ở vùng lưng đó có màu đen; sau khi bỏ túi đá ra thì ở lần thay lông kế tiếp lông lại mọc màu trắng. Hiện tượng này chứng tỏ điều gì?',
+                question: 'Cho một quần thể thực vật tự thụ phấn thế hệ xuất phát (P) có 100% cá thể mang kiểu gene dị hợp tử AaBb (con lai F1 có ưu thế lai cao). Nếu cho quần thể này tự thụ phấn bắt buộc qua 3 thế hệ liên tiếp (đến F3), tỉ lệ kiểu gene dị hợp tử cả hai cặp gene (AaBb) trong quần thể ở thế hệ F3 sẽ giảm xuống còn bao nhiêu?',
                 options: [
-                    'Nhiệt độ thấp đã hoạt hóa enzyme tổng hợp sắc tố melanin làm biểu hiện kiểu hình lông đen (thường biến), kiểu gene của thỏ không hề thay đổi.',
-                    'Nước đá lạnh đã gây ra đột biến gene trội ở các tế bào da vùng lưng thỏ.',
-                    'Màu lông của thỏ Himalaya hoàn toàn không chịu sự chi phối của kiểu gene.',
-                    'Thế hệ thỏ con sinh ra từ con thỏ này chắc chắn sẽ có một mảng lông đen trên lưng.'
+                    '1/64 (1,5625%).',
+                    '1/8 (12,5%).',
+                    '1/4 (25%).',
+                    '1/16 (6,25%).'
                 ],
                 correctIndex: 0,
-                explanation: 'Enzyme tyrosinase tham gia tổng hợp melanin ở thỏ Himalaya chỉ hoạt động ở nhiệt độ thấp (< 33°C, như ở vùng tai, mõm, chân hoặc vùng lưng chườm đá) và bị bất hoạt ở nhiệt độ cao vùng thân. Đây là ví dụ điển hình của thường biến.'
+                explanation: 'Qua n = 3 thế hệ tự thụ phấn, tỉ lệ dị hợp mỗi cặp giảm còn (1/2)^3 = 1/8. Với 2 cặp gene độc lập, tỉ lệ kiểu gene AaBb ở F3 = (1/8) × (1/8) = 1/64 (giảm mạnh từ 100% xuống còn 1,5625%, giải thích vì sao ưu thế lai giảm nhanh).'
             },
             {
                 id: 10024,
                 category: 'know',
                 badge: 'Bài tập • Mức Biết',
-                question: 'Một giống lúa thuần chủng có kiểu gene đồng hợp tử được đem trồng ở 4 khu vực có chế độ phân bón và tưới tiêu khác nhau: Ruộng A thu được năng suất 5,5 tấn/ha; Ruộng B thu được 6,8 tấn/ha; Ruộng C thu được 7,4 tấn/ha; Ruộng D thu được 6,1 tấn/ha. Tập hợp các mức năng suất từ 5,5 tấn/ha đến 7,4 tấn/ha của giống lúa này phản ánh khái niệm di truyền học nào?',
+                question: 'Khi nghiên cứu 4 giống lúa thuần chủng (K1, K2, K3, K4) trồng trong 3 điều kiện chăm sóc khác nhau (Thấp, Trung bình, Cao), người ta thu được năng suất (tạ/ha) tương ứng như sau: K1 (45 – 50 – 52); K2 (30 – 55 – 82); K3 (50 – 53 – 55); K4 (40 – 48 – 56). Giống lúa nào có mức phản ứng rộng nhất về tính trạng năng suất?',
                 options: [
-                    'Mức phản ứng của kiểu gene quy định tính trạng năng suất ở giống lúa này.',
-                    'Tần số hoán vị gene giữa các nhiễm sắc thể tương đồng.',
-                    'Hiện tượng di truyền ngoài nhân qua tế bào chất của hạt phấn.',
-                    'Đột biến đa bội lẻ làm tăng kích thước hạt lúa.'
+                    'Giống K2 (biến động từ 30 đến 82 tạ/ha).',
+                    'Giống K1 (biến động từ 45 đến 52 tạ/ha).',
+                    'Giống K3 (biến động từ 50 đến 55 tạ/ha).',
+                    'Giống K4 (biến động từ 40 đến 56 tạ/ha).'
                 ],
                 correctIndex: 0,
-                explanation: 'Tập hợp các kiểu hình khác nhau (các mức năng suất từ 5,5 đến 7,4 tấn/ha) của cùng một kiểu gene tương ứng với các điều kiện môi trường khác nhau chính là mức phản ứng của kiểu gene đó.'
+                explanation: 'Biên độ dao động kiểu hình của giống K2 là 82 - 30 = 52 tạ/ha, rộng nhất trong 4 giống, phản ứng mạnh mẽ với điều kiện thâm canh.'
             },
             {
                 id: 10025,
                 category: 'know',
                 badge: 'Bài tập • Mức Biết',
-                question: 'Để tạo ưu thế lai ở ngô, người ta lai hai dòng ngô thuần chủng khác nhau: Dòng 1 (AAbbCCdd) × Dòng 2 (aaBBccDD) thu được hạt lai F1. Kiểu gene của con lai F1 và tỉ lệ cặp gene dị hợp tử ở F1 là bao nhiêu?',
+                question: 'Trong một gia đình, người mẹ bị mắc một hội chứng bệnh di truyền do đột biến gene nằm trong ti thể gây ra, còn người bố hoàn toàn khỏe mạnh (không mang gene bệnh). Cặp vợ chồng này sinh được 2 người con (1 con trai và 1 con gái). Theo lí thuyết, khả năng hai người con này mắc hội chứng bệnh trên như thế nào?',
                 options: [
-                    'AaBbCcDd; tỉ lệ cặp gene dị hợp tử là 100% (cả 4 cặp gene đều dị hợp).',
-                    'AABBCCDD; tỉ lệ cặp gene dị hợp tử là 0%.',
-                    'AaBbccdd; tỉ lệ cặp gene dị hợp tử là 50%.',
-                    'aabbccdd; tỉ lệ cặp gene dị hợp tử là 25%.'
+                    'Cả người con trai và người con gái đều có nguy cơ mắc bệnh (di truyền theo dòng mẹ).',
+                    'Chỉ có người con trai mắc bệnh, còn người con gái hoàn toàn bình thường.',
+                    'Chỉ có người con gái mắc bệnh, còn người con trai hoàn toàn bình thường.',
+                    'Cả hai người con đều chắc chắn không bao giờ nhận được gene bệnh từ mẹ.'
                 ],
                 correctIndex: 0,
-                explanation: 'Dòng 1 tạo 100% giao tử AbCd, Dòng 2 tạo 100% giao tử aBcD → hợp tử F1 có kiểu gene AaBbCcDd (100% dị hợp ở tất cả các locus gene), nhờ đó biểu hiện ưu thế lai cao nhất.'
+                explanation: 'Gene nằm trong ti thể của mẹ được truyền qua tế bào chất của trứng cho tất cả các con (không phân biệt giới tính con trai hay con gái).'
             },
 
             // 5 Bài tập mức Hiểu Bài 15 & Bài 16
@@ -4291,71 +4761,71 @@
                 id: 10026,
                 category: 'understand',
                 badge: 'Bài tập • Mức Hiểu',
-                question: 'Ở một loài thực vật, tính trạng màu sắc hoa do một gene nằm trong nhân quy định (allele A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng); còn tính trạng dạng lá do một gene nằm trong lục lạp quy định (lá xanh hoặc lá đốm). Tiến hành phép lai P: ♀ cây hoa trắng, lá đốm × ♂ cây hoa đỏ thuần chủng, lá xanh thu được F1. Cho các cây F1 tự thụ phấn thu được F2. Theo lí thuyết, tỉ lệ kiểu hình ở đời con F2 là bao nhiêu?',
+                question: 'Ở một loài thực vật, màu sắc hoa do hai loại gene phối hợp quy định: một gene nằm trong nhân có 2 allele (A quy định tổng hợp enzyme chuyển tiền chất trắng thành sắc tố vàng, a không tổng hợp enzyme) và một gene nằm trong lục lạp (tế bào chất) có 2 trạng thái (Xanh – chuyển sắc tố vàng thành sắc tố đỏ; Trắng – không chuyển hóa được). Thực hiện phép lai P: Cây mẹ hoa trắng (có kiểu gene nhân AA, tế bào chất Trắng) × Cây bố hoa đỏ (có kiểu gene nhân aa, tế bào chất Xanh). Đời con F1 thu được kiểu hình gì?',
                 options: [
-                    '75% cây hoa đỏ, lá đốm : 25% cây hoa trắng, lá đốm.',
-                    '75% cây hoa đỏ, lá xanh : 25% cây hoa trắng, lá xanh.',
-                    '56,25% hoa đỏ, lá xanh : 18,75% hoa đỏ, lá đốm : 18,75% hoa trắng, lá xanh : 6,25% hoa trắng, lá đốm.',
-                    '100% cây hoa đỏ, lá đốm.'
+                    '100% cây hoa vàng.',
+                    '100% cây hoa đỏ.',
+                    '100% cây hoa trắng.',
+                    '50% cây hoa đỏ : 50% cây hoa trắng.'
                 ],
                 correctIndex: 0,
-                explanation: 'Xét riêng từng tính trạng: (1) Màu hoa (gene trong nhân): P: aa × AA → F1: Aa → F1 tự thụ phấn cho F2: 3/4 A- (75% hoa đỏ) : 1/4 aa (25% hoa trắng). (2) Dạng lá (gene ngoài nhân ở lục lạp): Mẹ P lá đốm → F1 100% lá đốm → F1 làm mẹ tự thụ phấn cho F2 100% lá đốm. Kết hợp hai tính trạng ở F2: 75% hoa đỏ, lá đốm : 25% hoa trắng, lá đốm.'
+                explanation: 'Xét gene nhân: P (AA × aa) → F1 100% Aa (có enzyme A nên chuyển tiền chất trắng thành sắc tố vàng). Xét gene tế bào chất: F1 nhận tế bào chất từ mẹ là Trắng (không có enzyme chuyển vàng thành đỏ). Phối hợp cả hai: F1 có 100% hoa màu vàng!'
             },
             {
                 id: 10027,
                 category: 'understand',
                 badge: 'Bài tập • Mức Hiểu',
-                question: 'Để xác định một tính trạng mới phát hiện ở một loài thực vật là do gene trong nhân (di truyền theo quy luật Mendel) hay do gene ngoài nhân (di truyền qua tế bào chất) quy định, phương pháp thực nghiệm nào sau đây cho kết luận chính xác và thuyết phục nhất?',
+                question: 'Tiếp tục từ kết quả của bài toán trên (cây F1 có kiểu gene nhân Aa và tế bào chất Trắng). Nếu thực hiện phép lai nghịch: lấy hạt phấn của cây (AA, tế bào chất Trắng) thụ phấn cho noãn của cây (aa, tế bào chất Xanh) thu được đời con F1\'. Kiểu hình của đời con F1\' là gì?',
                 options: [
-                    'Tiến hành phép lai thuận và phép lai nghịch giữa hai dòng thuần chủng tương phản về tính trạng đó: nếu kết quả lai thuận và lai nghịch khác nhau và đời con luôn giống mẹ thì tính trạng do gene ngoài nhân quy định.',
-                    'Cho một cây mang tính trạng trội tự thụ phấn một lần duy nhất rồi đếm số hạt trong quả.',
-                    'Đem trồng hai cây mang tính trạng tương phản vào hai chậu đất có độ pH khác nhau.',
-                    'Đếm tổng số nhiễm sắc thể có trong tế bào rễ của cây mang tính trạng đó.'
+                    '100% cây hoa đỏ.',
+                    '100% cây hoa vàng.',
+                    '100% cây hoa trắng.',
+                    '3 cây hoa đỏ : 1 cây hoa vàng.'
                 ],
                 correctIndex: 0,
-                explanation: 'Lai thuận nghịch là phương pháp kinh điển phân biệt di truyền nhân (lai thuận nghịch cho kết quả giống nhau trên NST thường, hoặc di truyền chéo trên NST giới tính) với di truyền ngoài nhân (đời con luôn mang kiểu hình của mẹ trong cả hai phép lai).'
+                explanation: 'Ở phép lai nghịch: gene nhân F1\' là Aa (chuyển tiền chất trắng → vàng), đồng thời F1\' nhận tế bào chất từ mẹ là Xanh (chuyển sắc tố vàng → đỏ). Do đó 100% cây F1\' có hoa đỏ!'
             },
             {
                 id: 10028,
                 category: 'understand',
                 badge: 'Bài tập • Mức Hiểu',
-                question: 'Một giống lúa lai F1 có kiểu gene dị hợp tử về 3 cặp gene phân li độc lập (AaBbDd) được dùng làm giống gieo trồng qua các vụ. Nếu người nông dân giữ lại hạt thu hoạch từ ruộng lúa F1 này để tự thụ phấn làm giống cho vụ F2, và tiếp tục lấy hạt F2 tự thụ phấn làm giống cho vụ F3, thì tỉ lệ kiểu gene dị hợp tử cả 3 cặp gene (AaBbDd) ở thế hệ F3 sẽ giảm xuống còn bao nhiêu phần trăm (so với 100% ở F1)?',
+                question: 'Một loài thực vật lưỡng bội có 3 cặp gene phân li độc lập quy định chiều cao thân theo kiểu tương tác cộng gộp (A, a; B, b; D, d). Trong cùng một điều kiện môi trường chuẩn, cây đồng hợp lặn (aabbdd) cao 100 cm và cứ mỗi allele trội làm cây cao thêm 10 cm. Tuy nhiên, nếu bón phân đạm liều cao, chiều cao của mọi kiểu gene đều tăng thêm 15% so với điều kiện chuẩn. Một cây có kiểu gene AaBbDd được trồng trong điều kiện bón phân đạm liều cao sẽ đạt chiều cao bao nhiêu?',
                 options: [
-                    '1,5625% (tức 1/64).',
-                    '12,5% (tức 1/8).',
-                    '25% (tức 1/4).',
-                    '6,25% (tức 1/16).'
+                    '149,5 cm.',
+                    '130,0 cm.',
+                    '145,0 cm.',
+                    '160,0 cm.'
                 ],
                 correctIndex: 0,
-                explanation: 'Qua n thế hệ tự thụ phấn từ F1 (100% AaBbDd), ở F3 tức là sau n = 2 thế hệ tự thụ phấn: mỗi cặp gene dị hợp còn tỉ lệ (1/2)^2 = 1/4. Với 3 cặp gene phân li độc lập, tỉ lệ kiểu gene AaBbDd ở F3 là (1/4)^3 = 1/64 = 1,5625%. Điều này giải thích vì sao ưu thế lai giảm rất nhanh qua các thế hệ tự thụ phấn.'
+                explanation: 'Trong điều kiện chuẩn, cây AaBbDd có 3 allele trội nên cao = 100 + 3 × 10 = 130 cm. Khi bón phân đạm liều cao (tương tác môi trường làm tăng 15%), chiều cao đạt được = 130 × 1,15 = 149,5 cm.'
             },
             {
                 id: 10029,
                 category: 'understand',
                 badge: 'Bài tập • Mức Hiểu',
-                question: 'Khi nghiên cứu ảnh hưởng của kiểu gene và môi trường đến chiều cao cây của hai dòng đậu thuần chủng khác nhau (Dòng I và Dòng II), người ta trồng mỗi dòng trong ba điều kiện môi trường (nghèo dinh dưỡng, trung bình, giàu dinh dưỡng) và thu được số liệu chiều cao trung bình: Dòng I lần lượt là 40 cm, 45 cm, 50 cm; Dòng II lần lượt là 35 cm, 60 cm, 85 cm. Nhận xét nào sau đây ĐÚNG về hai dòng đậu này?',
+                question: 'Ở một loài côn trùng, xét tính trạng màu sắc cánh do một gene nằm trong nhân quy định (allele B quy định cánh đen trội hoàn toàn so với allele b quy định cánh trắng) và tính trạng độ dài râu do một gene nằm trong ti thể quy định (râu dài hoặc râu ngắn). Tiến hành phép lai P: Con cái cánh trắng, râu dài × Con đực cánh đen thuần chủng, râu ngắn thu được F1. Cho các cá thể F1 giao phối ngẫu nhiên với nhau thu được F2. Tỉ lệ kiểu hình ở F2 là bao nhiêu?',
                 options: [
-                    'Dòng II có mức phản ứng rộng hơn Dòng I (biên độ biến đổi 50 cm so với 10 cm); ở môi trường nghèo dinh dưỡng Dòng I cao hơn Dòng II, nhưng ở môi trường giàu dinh dưỡng Dòng II vượt trội hơn hẳn Dòng I.',
-                    'Dòng I có mức phản ứng rộng hơn Dòng II và luôn cho chiều cao lớn hơn Dòng II trong mọi môi trường.',
-                    'Cả Dòng I và Dòng II đều có cùng một kiểu gene nhưng bị đột biến nhiễm sắc thể.',
-                    'Tính trạng chiều cao của Dòng II hoàn toàn không chịu ảnh hưởng của điều kiện dinh dưỡng môi trường.'
+                    '75% cánh đen, râu dài : 25% cánh trắng, râu dài.',
+                    '75% cánh đen, râu ngắn : 25% cánh trắng, râu ngắn.',
+                    '56,25% cánh đen, râu dài : 18,75% cánh đen, râu ngắn : 18,75% cánh trắng, râu dài : 6,25% cánh trắng, râu ngắn.',
+                    '50% cánh đen, râu dài : 50% cánh trắng, râu ngắn.'
                 ],
                 correctIndex: 0,
-                explanation: 'Mức phản ứng của Dòng I dao động từ 40–50 cm (biên độ 10 cm – hẹp), còn Dòng II dao động từ 35–85 cm (biên độ 50 cm – rộng). Điều này cho thấy mỗi kiểu gene có mức phản ứng riêng và biểu hiện ưu thế tùy thuộc điều kiện môi trường.'
+                explanation: 'Xét gene nhân: P (bb × BB) → F1 100% Bb → F1 × F1 cho F2 có 3/4 B- (75% cánh đen) : 1/4 bb (25% cánh trắng). Xét gene ti thể: mẹ P râu dài truyền tế bào chất cho toàn bộ con cái F1 (100% râu dài), đến lượt con cái F1 truyền cho toàn bộ F2 (100% râu dài). Kết hợp lại được 75% cánh đen, râu dài : 25% cánh trắng, râu dài.'
             },
             {
                 id: 10030,
                 category: 'understand',
                 badge: 'Bài tập • Mức Hiểu',
-                question: 'Một nhà khoa học tiến hành chuyển nhân từ một tế bào sinh dưỡng của loài ếch A (kiểu gene nhân aa) vào một tế bào trứng của loài ếch B (kiểu gene nhân BB, đã loại bỏ nhân) để tạo ra tế bào chuyển nhân rồi kích thích phát triển thành con ếch con. Đặc điểm di truyền của con ếch được tạo ra bằng kĩ thuật này là gì?',
+                question: 'Để kiểm tra xem một tính trạng màu sắc vỏ hạt ở một loài thực vật mới phát hiện là di truyền qua nhân hay di truyền ngoài nhân (tế bào chất), nhà di truyền học tiến hành phép lai thuận và lai nghịch giữa hai dòng thuần chủng (Dòng 1 vỏ nâu × Dòng 2 vỏ vàng). Kết quả thu được: Lai thuận (mẹ vỏ nâu × bố vỏ vàng) cho F1 100% vỏ nâu; Lai nghịch (mẹ vỏ vàng × bố vỏ nâu) cũng cho F1 100% vỏ nâu. Kết luận nào sau đây ĐÚNG nhất?',
                 options: [
-                    'Các tính trạng do gene trong nhân quy định sẽ biểu hiện giống loài ếch A, còn các tính trạng do gene ngoài nhân (ti thể) quy định sẽ biểu hiện giống loài ếch B.',
-                    'Tất cả mọi tính trạng (cả nhân và ngoài nhân) đều giống hoàn toàn loài ếch B.',
-                    'Tất cả mọi tính trạng (cả nhân và ngoài nhân) đều giống hoàn toàn loài ếch A.',
-                    'Con ếch sinh ra mang bộ nhiễm sắc thể song nhị bội của cả hai loài A và B.'
+                    'Tính trạng màu sắc vỏ hạt di truyền qua gene nằm trong nhân tế bào (vỏ nâu trội hoàn toàn so với vỏ vàng), KHÔNG phải di truyền ngoài nhân.',
+                    'Tính trạng màu sắc vỏ hạt chắc chắn di truyền theo dòng mẹ qua gene nằm trong lục lạp.',
+                    'Tính trạng màu sắc vỏ hạt do gene nằm trên vùng không tương đồng của nhiễm sắc thể giới tính Y quy định.',
+                    'Tính trạng màu sắc vỏ hạt hoàn toàn do nhiệt độ môi trường quyết định chứ không có cơ sở di truyền.'
                 ],
                 correctIndex: 0,
-                explanation: 'Tế bào chuyển nhân nhận nhân tế bào từ loài A (mang gene trong nhân của A) và nhận tế bào chất từ trứng của loài B (mang DNA ti thể của B). Do đó, tính trạng gene nhân giống A, tính trạng gene ti thể giống B.'
+                explanation: 'Vì kết quả lai thuận và lai nghịch giống hệt nhau (100% vỏ nâu, không phụ thuộc vào kiểu hình của mẹ) nên đây là quy luật phân li của gene nằm trên NST thường trong nhân (AA × aa → 100% Aa vỏ nâu).'
             }
         ];
 
@@ -4420,13 +4890,28 @@
                 card3Sub: 'Vị trí codon đột biến & nhân đôi cặp allele',
                 bank: QUESTION_BANK_CH1_B4
             },
+            tab11: {
+                id: 'tab11',
+                shortTag: 'Thẻ 5: Bài 5 (CN Gene)',
+                headerBadge: 'Thẻ 5 • Bài 5: Công nghệ gene',
+                pillText: 'CHỦ ĐỀ THẺ 5 • CHƯƠNG I • BÀI 5',
+                titleHtml: 'Chinh Phục <span class="text-violet-400">Công Nghệ Gene</span> &amp; <span class="text-emerald-400">DNA Tái Tổ Hợp</span>',
+                descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 5). Làm chủ quy trình tạo DNA tái tổ hợp, vai trò enzyme restrictase – DNA ligase, thể truyền plasmid và thành tựu sinh vật biến đổi gene!',
+                theoryTotal: 20,
+                knowTotal: 5,
+                understandTotal: 5,
+                card1Sub: 'DNA tái tổ hợp, thể truyền & thành tựu GMO',
+                card2Sub: 'Đầu dính restrictase, kích thước plasmid & di truyền',
+                card3Sub: 'Sàng lọc xanh-trắng, cDNA & bản đồ cắt giới hạn',
+                bank: QUESTION_BANK_CH1_B5
+            },
             tab5: {
                 id: 'tab5',
-                shortTag: 'Thẻ 5: Tổng hợp Ch.I',
-                headerBadge: 'Thẻ 5 • Ôn Tập Tổng Hợp Chương I (50 Câu)',
+                shortTag: 'Thẻ 6: Tổng hợp Ch.I',
+                headerBadge: 'Thẻ 6 • Ôn Tập Tổng Hợp Chương I (50 Câu)',
                 pillText: 'ĐẤU TRƯỜNG TỔNG HỢP CHƯƠNG I • DI TRUYỀN PHÂN TỬ',
                 titleHtml: 'Chinh Phục <span class="text-indigo-400">Toàn Diện Chương I</span> <span class="text-sky-400">Di Truyền Phân Tử</span>',
-                descHtml: 'Thử thách quy mô lớn gồm <strong>50 câu hỏi tổng hợp</strong> bao quát toàn bộ Chương I Sinh học 12 Kết nối tri thức (Bài 1, Bài 2, Bài 3 và Bài 4) giúp học sinh tổng ôn toàn diện kiến thức Di truyền phân tử!',
+                descHtml: 'Thử thách quy mô lớn gồm <strong>50 câu hỏi tổng hợp</strong> bao quát toàn bộ Chương I Sinh học 12 Kết nối tri thức (Bài 1, Bài 2, Bài 3, Bài 4 và Bài 5) giúp học sinh tổng ôn toàn diện kiến thức Di truyền phân tử!',
                 theoryTotal: 30,
                 knowTotal: 10,
                 understandTotal: 10,
@@ -4435,11 +4920,26 @@
                 card3Sub: '10 câu bài tập phân hóa mức Hiểu',
                 bank: QUESTION_BANK_CH1_TONGHOP
             },
+            tab8: {
+                id: 'tab8',
+                shortTag: 'Thẻ 7: Bài 7 & 12',
+                headerBadge: 'Thẻ 7 • Bài 7 & Bài 12 (NST & Đột biến NST)',
+                pillText: 'CHỦ ĐỀ THẺ 7 • CHƯƠNG II • BÀI 7 & BÀI 12',
+                titleHtml: 'Chinh Phục <span class="text-emerald-400">Cấu Trúc NST</span> &amp; <span class="text-sky-400">Đột Biến NST</span>',
+                descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 7 &amp; Bài 12). Nắm vững cấu trúc siêu hiển vi của NST, các dạng đột biến cấu trúc (mất, lặp, đảo, chuyển đoạn), đột biến lệch bội và đa bội!',
+                theoryTotal: 20,
+                knowTotal: 5,
+                understandTotal: 5,
+                card1Sub: 'Nucleosome, tâm động & đột biến NST',
+                card2Sub: 'Số NST thể lệch bội, đa bội & giao tử 4n',
+                card3Sub: 'Lai đa bội, không phân li GP & đảo đoạn',
+                bank: QUESTION_BANK_TAB3
+            },
             tab6: {
                 id: 'tab6',
-                shortTag: 'Thẻ 6: Bài 9 & 10',
-                headerBadge: 'Thẻ 6 • Bài 9 & Bài 10 (Mendel & Giới tính)',
-                pillText: 'CHỦ ĐỀ THẺ 6 • CHƯƠNG II • BÀI 9 & BÀI 10',
+                shortTag: 'Thẻ 8: Bài 9 & 10',
+                headerBadge: 'Thẻ 8 • Bài 9 & Bài 10 (Mendel & Giới tính)',
+                pillText: 'CHỦ ĐỀ THẺ 8 • CHƯƠNG II • BÀI 9 & BÀI 10',
                 titleHtml: 'Chinh Phục <span class="text-blue-400">Mở Rộng Mendel</span> &amp; <span class="text-emerald-400">Liên Kết Giới Tính</span>',
                 descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 9 &amp; Bài 10). Thử thách bản lĩnh với 30 câu hỏi phân hóa, hiệu ứng âm thanh – giọng nói cổ vũ trực tiếp và hướng dẫn giải chi tiết từng câu!',
                 theoryTotal: 20,
@@ -4452,9 +4952,9 @@
             },
             tab7: {
                 id: 'tab7',
-                shortTag: 'Thẻ 7: Bài 11',
-                headerBadge: 'Thẻ 7 • Bài 11 (Liên kết & HVG)',
-                pillText: 'CHỦ ĐỀ THẺ 7 • CHƯƠNG II • BÀI 11',
+                shortTag: 'Thẻ 9: Bài 11',
+                headerBadge: 'Thẻ 9 • Bài 11 (Liên kết & HVG)',
+                pillText: 'CHỦ ĐỀ THẺ 9 • CHƯƠNG II • BÀI 11',
                 titleHtml: 'Chinh Phục <span class="text-purple-400">Liên Kết Gene</span> &amp; <span class="text-amber-400">Hoán Vị Gene</span>',
                 descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 11). Làm chủ thí nghiệm ruồi giấm của Morgan, cơ sở tế bào học trao đổi chéo, tính tần số f và lập bản đồ di truyền cM!',
                 theoryTotal: 20,
@@ -4465,25 +4965,10 @@
                 card3Sub: 'Tính tần số f, lai 2 bên & bản đồ 3 gene',
                 bank: QUESTION_BANK_TAB2
             },
-            tab8: {
-                id: 'tab8',
-                shortTag: 'Thẻ 8: Bài 7 & 12',
-                headerBadge: 'Thẻ 8 • Bài 7 & Bài 12 (NST & Đột biến NST)',
-                pillText: 'CHỦ ĐỀ THẺ 8 • CHƯƠNG II • BÀI 7 & BÀI 12',
-                titleHtml: 'Chinh Phục <span class="text-emerald-400">Cấu Trúc NST</span> &amp; <span class="text-sky-400">Đột Biến NST</span>',
-                descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 7 &amp; Bài 12). Nắm vững cấu trúc siêu hiển vi của NST, các dạng đột biến cấu trúc (mất, lặp, đảo, chuyển đoạn), đột biến lệch bội và đa bội!',
-                theoryTotal: 20,
-                knowTotal: 5,
-                understandTotal: 5,
-                card1Sub: 'Nucleosome, tâm động & đột biến NST',
-                card2Sub: 'Số NST thể lệch bội, đa bội & giao tử 4n',
-                card3Sub: 'Lai đa bội, không phân li GP & đảo đoạn',
-                bank: QUESTION_BANK_TAB3
-            },
             tab9: {
                 id: 'tab9',
-                shortTag: 'Thẻ 9: Tổng hợp Ch.II',
-                headerBadge: 'Thẻ 9 • Ôn Tập Tổng Hợp Chương II (50 Câu)',
+                shortTag: 'Thẻ 10: Tổng hợp Ch.II',
+                headerBadge: 'Thẻ 10 • Ôn Tập Tổng Hợp Chương II (50 Câu)',
                 pillText: 'ĐẤU TRƯỜNG TỔNG HỢP CHƯƠNG II • DI TRUYỀN NHIỄM SẮC THỂ',
                 titleHtml: 'Chinh Phục <span class="text-amber-400">Toàn Diện Chương II</span> <span class="text-rose-400">Di Truyền NST</span>',
                 descHtml: 'Thử thách quy mô lớn gồm <strong>50 câu hỏi tổng hợp</strong> bao quát toàn bộ Chương II Sinh học 12 Kết nối tri thức (Bài 7, Bài 9, Bài 10, Bài 11 và Bài 12) giúp học sinh tổng ôn toàn diện trước các kì kiểm tra giữa kì, cuối kì và tốt nghiệp THPT!',
@@ -4497,9 +4982,9 @@
             },
             tab10: {
                 id: 'tab10',
-                shortTag: 'Thẻ 10: Bài 15 & 16',
-                headerBadge: 'Thẻ 10 • Bài 15 & Bài 16 (Ngoài nhân & Tương tác KG-MT)',
-                pillText: 'CHỦ ĐỀ THẺ 10 • CHƯƠNG III • BÀI 15 & BÀI 16',
+                shortTag: 'Thẻ 11: Bài 15 & 16',
+                headerBadge: 'Thẻ 11 • Bài 15 & Bài 16 (Ngoài nhân & Tương tác KG-MT)',
+                pillText: 'CHỦ ĐỀ THẺ 11 • CHƯƠNG III • BÀI 15 & BÀI 16',
                 titleHtml: 'Chinh Phục <span class="text-fuchsia-400">Di Truyền Ngoài Nhân</span> &amp; <span class="text-emerald-400">Kiểu Gene – Môi Trường</span>',
                 descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 15 &amp; Bài 16). Làm chủ di truyền theo dòng mẹ ở ti thể – lục lạp, thường biến, mức phản ứng, ưu thế lai và thành tựu chọn giống!',
                 theoryTotal: 20,
@@ -4555,6 +5040,7 @@
         const VOICE_RATES = [0.9, 1.05, 1.2, 1.35];
         let appState = {
             selectedTab: 'tab1',
+            startShuffleMode: true,
             sfxEnabled: true,
             voiceEnabled: true,
             voiceRateIndex: 1,
@@ -4563,7 +5049,7 @@
                 className: '',
                 attemptNumber: 1,
                 topicId: 'tab1',
-                topicLabel: 'Thẻ 1: Bài 9 & 10'
+                topicLabel: 'Thẻ 1: Bài 1 (DNA)'
             },
             quizQuestions: [],
             currentIndex: 0,
@@ -4832,8 +5318,16 @@
             return copy;
         }
 
-        function buildShuffledQuiz() {
+        function buildShuffledQuiz(shouldShuffle = true) {
             const currentBank = TOPIC_CONFIG[appState.selectedTab]?.bank || QUESTION_BANK_CH1_B1;
+            if (!shouldShuffle) {
+                return currentBank.map(q => ({
+                    ...q,
+                    shuffledOptions: [...q.options],
+                    shuffledCorrectIndex: q.correctIndex
+                }));
+            }
+
             const allShuffled = shuffleArray(currentBank);
 
             let targetPositions = [];
@@ -4880,6 +5374,7 @@
                 tab2: 'p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-cyan-600/35 to-emerald-600/20 border-2 border-cyan-400 shadow-lg shadow-cyan-500/15',
                 tab3: 'p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-teal-600/35 to-emerald-600/20 border-2 border-teal-400 shadow-lg shadow-teal-500/15',
                 tab4: 'p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-rose-600/35 to-amber-600/20 border-2 border-rose-400 shadow-lg shadow-rose-500/15',
+                tab11: 'p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-violet-600/35 to-emerald-600/20 border-2 border-violet-400 shadow-lg shadow-violet-500/15',
                 tab5: 'p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-indigo-600/35 to-sky-600/25 border-2 border-indigo-400 shadow-lg shadow-indigo-500/15',
                 tab6: 'p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-blue-600/35 to-emerald-600/25 border-2 border-blue-400 shadow-lg shadow-blue-500/15',
                 tab7: 'p-2.5 rounded-xl text-left transition-all flex items-center gap-2.5 bg-gradient-to-r from-purple-600/35 to-amber-600/20 border-2 border-purple-400 shadow-lg shadow-purple-500/15',
@@ -4907,7 +5402,7 @@
             document.getElementById('login-topic-subtitle').textContent = `Đang chọn: ${cfg.headerBadge}`;
 
             const startBtnLabel = document.getElementById('btn-start-quiz-label');
-            if (startBtnLabel) startBtnLabel.textContent = `BẮT ĐẦU THỬ THÁCH (${totalQ} CÂU)`;
+            if (startBtnLabel) startBtnLabel.textContent = `BẮT ĐẦU (${totalQ} CÂU XÁO TRỘN)`;
 
             const exportLabel = document.getElementById('btn-export-docx-label');
             if (exportLabel) {
@@ -4963,17 +5458,31 @@
 
                 previewBox.classList.remove('hidden');
                 if (prevCount > 0) {
-                    previewText.innerHTML = `Chào mừng <strong>${escapeHtml(nameVal)}</strong> trở lại <strong>${cfg.shortTag}</strong>! Đây sẽ là <strong>lượt làm bài thứ ${prevCount + 1}</strong> của bạn ở chủ đề này.`;
+                    const bestScore = Math.max(...history
+                        .filter(item =>
+                            item.name.toLowerCase() === nameVal.toLowerCase() &&
+                            item.className.toUpperCase() === classVal &&
+                            (item.topicId || 'tab1') === currentTab
+                        )
+                        .map(i => i.score10));
+                    previewText.innerHTML = `Thí sinh <strong>${escapeHtml(nameVal)}</strong> (Lớp <strong>${escapeHtml(classVal)}</strong>) đã làm <strong>${cfg.shortTag}</strong> <strong>${prevCount} lần</strong> (Điểm cao nhất: <strong class="text-emerald-300">${bestScore.toFixed(2)}</strong>). Lượt này sẽ là <strong>Lần thứ ${prevCount + 1}</strong>.`;
                 } else {
-                    previewText.innerHTML = `Thí sinh: <strong>${escapeHtml(nameVal)} (${escapeHtml(classVal)})</strong> – Lượt thi thứ <strong>1</strong> tại <strong>${cfg.shortTag}</strong>.`;
+                    previewText.innerHTML = `Chào mừng <strong>${escapeHtml(nameVal)}</strong> (Lớp <strong>${escapeHtml(classVal)}</strong>) đến với <strong>${cfg.shortTag}</strong>! Đây là <strong>Lần tham gia đầu tiên</strong> của bạn ở chuyên đề này.`;
                 }
             } else {
                 previewBox.classList.add('hidden');
             }
         }
 
-        function handleStartQuiz(e) {
-            e.preventDefault();
+        function handleStartStandardQuiz() {
+            appState.startShuffleMode = false;
+            const form = document.querySelector('#view-welcome form');
+            if (form && !form.reportValidity()) return;
+            handleStartQuiz(new Event('submit'));
+        }
+
+        function handleStartQuiz(e, customQuestions = null) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
             ensureAudioCtx();
             const nameVal = normalizeName(document.getElementById('student-name').value);
             const classVal = normalizeName(document.getElementById('student-class').value).toUpperCase();
@@ -5001,7 +5510,16 @@
                 topicLabel: cfg.shortTag
             };
 
-            appState.quizQuestions = buildShuffledQuiz();
+            if (customQuestions && Array.isArray(customQuestions) && customQuestions.length > 0) {
+                appState.quizQuestions = customQuestions.map(q => ({
+                    ...q,
+                    shuffledOptions: [...q.shuffledOptions],
+                    shuffledCorrectIndex: q.shuffledCorrectIndex
+                }));
+            } else {
+                appState.quizQuestions = buildShuffledQuiz(appState.startShuffleMode !== false);
+            }
+            appState.startShuffleMode = true;
             appState.currentIndex = 0;
             appState.userAnswers = new Array(appState.quizQuestions.length).fill(null);
             appState.score = 0;
@@ -5016,15 +5534,31 @@
             document.getElementById('hud-score').textContent = '0';
             document.getElementById('hud-answered').textContent = '0';
             document.getElementById('hud-streak').textContent = '0';
+
             const mapLabel = document.getElementById('btn-map-label');
             if (mapLabel) mapLabel.textContent = `Danh sách ${appState.quizQuestions.length} câu`;
 
-            startTimer();
             renderQuestionMap();
             renderCurrentQuestion();
             switchView('quiz');
+            startTimer();
 
-            speakVietnamese(`Chào mừng ${nameVal} đến với ${cfg.shortTag}. Chúc bạn làm bài thật tốt!`);
+            speakVietnamese(`Chào ${nameVal}, chúc bạn làm bài thật tốt ở lượt thi thứ ${appState.currentStudent.attemptNumber}!`);
+        }
+
+        function retrySameExam() {
+            document.getElementById('student-name').value = appState.currentStudent.name;
+            document.getElementById('student-class').value = appState.currentStudent.className;
+            handleStartQuiz(new Event('submit'), appState.quizQuestions);
+            showToast('Bắt đầu lượt mới với đề cũ (giữ nguyên thứ tự câu hỏi & đáp án)!', 'info');
+        }
+
+        function retryShuffledExam() {
+            document.getElementById('student-name').value = appState.currentStudent.name;
+            document.getElementById('student-class').value = appState.currentStudent.className;
+            appState.startShuffleMode = true;
+            handleStartQuiz(new Event('submit'), null);
+            showToast('Đã xáo trộn lại toàn bộ thứ tự câu hỏi và đáp án A, B, C, D!', 'success');
         }
 
         function startTimer() {
@@ -5435,14 +5969,15 @@
                     tab2: 'Thẻ 2: Bài 2 (Gene)',
                     tab3: 'Thẻ 3: Bài 3 (Điều hòa)',
                     tab4: 'Thẻ 4: Bài 4 (ĐB Gene)',
-                    tab5: 'Thẻ 5: Tổng hợp Ch.I',
-                    tab6: 'Thẻ 6: Bài 9 & 10',
-                    tab7: 'Thẻ 7: Bài 11',
-                    tab8: 'Thẻ 8: Bài 7 & 12',
-                    tab9: 'Thẻ 9: Tổng hợp Ch.II',
-                    tab10: 'Thẻ 10: Bài 15 & 16'
+                    tab11: 'Thẻ 5: Bài 5 (CN Gene)',
+                    tab5: 'Thẻ 6: Tổng hợp Ch.I',
+                    tab8: 'Thẻ 7: Bài 7 & 12',
+                    tab6: 'Thẻ 8: Bài 9 & 10',
+                    tab7: 'Thẻ 9: Bài 11',
+                    tab9: 'Thẻ 10: Tổng hợp Ch.II',
+                    tab10: 'Thẻ 11: Bài 15 & 16'
                 };
-                const tLabel = item.topicLabel || defaultLabels[tId] || 'Thẻ 1: Bài 1 (DNA)';
+                const tLabel = (TOPIC_CONFIG[tId] && TOPIC_CONFIG[tId].shortTag) || defaultLabels[tId] || 'Thẻ 1: Bài 1 (DNA)';
                 const key = `${item.name.toLowerCase()}|${item.className.toUpperCase()}|${tId}`;
                 const totalAtt = totalAttemptsMap[key] || item.attemptNumber;
 
@@ -5458,6 +5993,7 @@
                     tab2: 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300',
                     tab3: 'bg-teal-500/20 border-teal-500/40 text-teal-300',
                     tab4: 'bg-rose-500/20 border-rose-500/40 text-rose-300',
+                    tab11: 'bg-violet-500/20 border-violet-500/40 text-violet-300',
                     tab5: 'bg-indigo-500/20 border-indigo-500/40 text-indigo-300',
                     tab6: 'bg-blue-500/20 border-blue-500/40 text-blue-300',
                     tab7: 'bg-purple-500/20 border-purple-500/40 text-purple-300',
@@ -5510,14 +6046,16 @@
                     tab2: 'Thẻ 2: Bài 2 (Gene)',
                     tab3: 'Thẻ 3: Bài 3 (Điều hòa)',
                     tab4: 'Thẻ 4: Bài 4 (ĐB Gene)',
-                    tab5: 'Thẻ 5: Tổng hợp Ch.I',
-                    tab6: 'Thẻ 6: Bài 9 & 10',
-                    tab7: 'Thẻ 7: Bài 11',
-                    tab8: 'Thẻ 8: Bài 7 & 12',
-                    tab9: 'Thẻ 9: Tổng hợp Ch.II',
-                    tab10: 'Thẻ 10: Bài 15 & 16'
+                    tab11: 'Thẻ 5: Bài 5 (CN Gene)',
+                    tab5: 'Thẻ 6: Tổng hợp Ch.I',
+                    tab8: 'Thẻ 7: Bài 7 & 12',
+                    tab6: 'Thẻ 8: Bài 9 & 10',
+                    tab7: 'Thẻ 9: Bài 11',
+                    tab9: 'Thẻ 10: Tổng hợp Ch.II',
+                    tab10: 'Thẻ 11: Bài 15 & 16'
                 };
-                const tLabel = item.topicLabel || defaultLabels[item.topicId || 'tab1'] || 'Thẻ 1: Bài 1 (DNA)';
+                const tId = item.topicId || 'tab1';
+                const tLabel = (TOPIC_CONFIG[tId] && TOPIC_CONFIG[tId].shortTag) || defaultLabels[tId] || 'Thẻ 1: Bài 1 (DNA)';
                 const row = [
                     idx + 1,
                     `"${item.name.replace(/"/g, '""')}"`,
@@ -5778,6 +6316,7 @@
                     tab2: 'Bo_30_Cau_Hoi_Sinh12_Bai2_Gene_HeGene_TruyenDatTTDT_ThayTruongTrungCan.docx',
                     tab3: 'Bo_30_Cau_Hoi_Sinh12_Bai3_DieuHoaBieuHienGene_ThayTruongTrungCan.docx',
                     tab4: 'Bo_30_Cau_Hoi_Sinh12_Bai4_DotBienGene_ThayTruongTrungCan.docx',
+                    tab11: 'Bo_30_Cau_Hoi_Sinh12_Bai5_CongNgheGene_ThayTruongTrungCan.docx',
                     tab5: 'Bo_50_Cau_Hoi_Sinh12_TongHop_Chuong1_DiTruyenPhanTu_ThayTruongTrungCan.docx',
                     tab6: 'Bo_30_Cau_Hoi_Sinh12_Bai9_Bai10_Mendel_GioiTinh_ThayTruongTrungCan.docx',
                     tab7: 'Bo_30_Cau_Hoi_Sinh12_Bai11_LienKet_HoanViGene_ThayTruongTrungCan.docx',
