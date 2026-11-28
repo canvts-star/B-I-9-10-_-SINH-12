@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <!-- Tải thư viện pháo giấy Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Tải thư viện xuất file Word (.docx) -->
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 
     <style>
         body {
@@ -183,35 +185,67 @@
         <!-- 1. MÀN HÌNH CHÀO MỪNG & ĐĂNG NHẬP THÍ SINH -->
         <section id="view-welcome" class="space-y-6">
             <!-- THANH ĐIỀU HƯỚNG DẠNG THẺ (TAB SWITCHER) CHỌN CHỦ ĐỀ -->
-            <div class="lab-glass rounded-2xl p-2 grid grid-cols-1 sm:grid-cols-2 gap-2 border border-sky-500/30">
+            <div class="lab-glass rounded-2xl p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 border border-sky-500/30">
                 <button type="button" id="tab-btn-tab1" onclick="selectTopicTab('tab1')"
-                    class="p-3.5 sm:p-4 rounded-xl text-left transition-all flex items-center gap-3.5 bg-gradient-to-r from-sky-600/35 to-emerald-600/25 border-2 border-sky-400 shadow-lg shadow-sky-500/15">
-                    <div class="w-11 h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg font-extrabold shrink-0 shadow-md">
+                    class="p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-gradient-to-r from-sky-600/35 to-emerald-600/25 border-2 border-sky-400 shadow-lg shadow-sky-500/15">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-base font-extrabold shrink-0 shadow-md">
                         <i class="fa-solid fa-venus-mars"></i>
                     </div>
                     <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-500 text-white">THẺ 1</span>
-                            <span class="text-xs font-semibold text-emerald-300">30 câu hỏi</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-500 text-white">THẺ 1</span>
+                            <span class="text-[11px] font-semibold text-emerald-300">30 câu</span>
                         </div>
-                        <div class="font-bold text-white text-sm sm:text-base truncate mt-1">
-                            Bài 9 &amp; 10: Mở rộng Mendel &amp; Liên kết giới tính
+                        <div class="font-bold text-white text-xs sm:text-sm truncate mt-1" title="Bài 9 & 10: Mở rộng Mendel & Liên kết giới tính">
+                            Bài 9 &amp; 10: Mendel &amp; Giới tính
                         </div>
                     </div>
                 </button>
 
                 <button type="button" id="tab-btn-tab2" onclick="selectTopicTab('tab2')"
-                    class="p-3.5 sm:p-4 rounded-xl text-left transition-all flex items-center gap-3.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
-                    <div class="w-11 h-11 rounded-xl bg-purple-500/25 text-purple-300 border border-purple-400/30 flex items-center justify-center text-lg font-extrabold shrink-0">
+                    class="p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/25 text-purple-300 border border-purple-400/30 flex items-center justify-center text-base font-extrabold shrink-0">
                         <i class="fa-solid fa-link"></i>
                     </div>
                     <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-500/30 text-purple-200 border border-purple-400/40">THẺ 2</span>
-                            <span class="text-xs font-semibold text-amber-300">30 câu hỏi mới</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 border border-purple-400/40">THẺ 2</span>
+                            <span class="text-[11px] font-semibold text-amber-300">30 câu</span>
                         </div>
-                        <div class="font-bold text-slate-200 text-sm sm:text-base truncate mt-1">
-                            Bài 11: Liên kết gene &amp; Hoán vị gene
+                        <div class="font-bold text-slate-200 text-xs sm:text-sm truncate mt-1" title="Bài 11: Liên kết gene & Hoán vị gene">
+                            Bài 11: Liên kết &amp; Hoán vị gene
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" id="tab-btn-tab3" onclick="selectTopicTab('tab3')"
+                    class="p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-base font-extrabold shrink-0">
+                        <i class="fa-solid fa-dna"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">THẺ 3</span>
+                            <span class="text-[11px] font-semibold text-sky-300">30 câu</span>
+                        </div>
+                        <div class="font-bold text-slate-200 text-xs sm:text-sm truncate mt-1" title="Bài 7 & 12: Cấu trúc NST & Đột biến NST">
+                            Bài 7 &amp; 12: NST &amp; Đột biến NST
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" id="tab-btn-tab4" onclick="selectTopicTab('tab4')"
+                    class="p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/25 text-amber-300 border border-amber-400/30 flex items-center justify-center text-base font-extrabold shrink-0">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 border border-amber-400/40">THẺ 4</span>
+                            <span class="text-[11px] font-semibold text-rose-300">50 câu VIP</span>
+                        </div>
+                        <div class="font-bold text-slate-200 text-xs sm:text-sm truncate mt-1" title="Ôn tập tổng hợp Chương 2: Di truyền NST">
+                            Tổng hợp Chương 2: Di truyền NST
                         </div>
                     </div>
                 </button>
@@ -239,25 +273,34 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                             <div class="lab-card-light rounded-2xl p-3.5">
                                 <div class="text-sky-400 text-lg font-bold flex items-center gap-2">
-                                    <i class="fa-solid fa-book-open-reader"></i> 20 Câu
+                                    <i class="fa-solid fa-book-open-reader"></i> <span id="welcome-card1-count">20 Câu</span>
                                 </div>
                                 <div class="text-xs font-semibold text-white mt-1">Lý thuyết trọng tâm</div>
                                 <div id="welcome-card1-sub" class="text-[11px] text-slate-400 mt-0.5">Tương tác gene &amp; NST giới tính</div>
                             </div>
                             <div class="lab-card-light rounded-2xl p-3.5">
                                 <div class="text-emerald-400 text-lg font-bold flex items-center gap-2">
-                                    <i class="fa-solid fa-flask"></i> 05 Câu
+                                    <i class="fa-solid fa-flask"></i> <span id="welcome-card2-count">05 Câu</span>
                                 </div>
                                 <div class="text-xs font-semibold text-white mt-1">Bài tập mức Biết</div>
                                 <div id="welcome-card2-sub" class="text-[11px] text-slate-400 mt-0.5">Kiểu gene, giao tử, tỉ lệ F1/F2</div>
                             </div>
                             <div class="lab-card-light rounded-2xl p-3.5">
                                 <div class="text-purple-400 text-lg font-bold flex items-center gap-2">
-                                    <i class="fa-solid fa-brain"></i> 05 Câu
+                                    <i class="fa-solid fa-brain"></i> <span id="welcome-card3-count">05 Câu</span>
                                 </div>
                                 <div class="text-xs font-semibold text-white mt-1">Bài tập mức Hiểu</div>
                                 <div id="welcome-card3-sub" class="text-[11px] text-slate-400 mt-0.5">Phả hệ, lai thuận nghịch, xác suất</div>
                             </div>
+                        </div>
+
+                        <!-- Nút xuất bộ đề câu hỏi ra file Word (.docx) -->
+                        <div class="pt-1 flex flex-wrap items-center gap-3">
+                            <button type="button" onclick="exportQuestionsDocx()"
+                                class="px-4 py-2.5 rounded-xl bg-blue-600/25 hover:bg-blue-600/40 border border-blue-400/45 text-blue-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition shadow-md shadow-blue-500/10 cursor-pointer">
+                                <i class="fa-solid fa-file-word text-blue-400 text-base"></i>
+                                <span id="btn-export-docx-label">Xuất bộ 30 câu hỏi &amp; lời giải (.docx)</span>
+                            </button>
                         </div>
                     </div>
 
@@ -309,7 +352,7 @@
                                 <button type="submit"
                                     class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 cursor-pointer">
                                     <i class="fa-solid fa-play"></i>
-                                    <span>BẮT ĐẦU THỬ THÁCH (30 CÂU)</span>
+                                    <span id="btn-start-quiz-label">BẮT ĐẦU THỬ THÁCH (30 CÂU)</span>
                                 </button>
                             </form>
                         </div>
@@ -418,7 +461,7 @@
                         <button onclick="toggleQuestionMap()"
                             class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 text-slate-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-grip"></i>
-                            <span>Danh sách 30 câu</span>
+                            <span id="btn-map-label">Danh sách 30 câu</span>
                         </button>
 
                         <button onclick="nextQuestion()" id="btn-next"
@@ -483,15 +526,15 @@
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
                         <div class="p-3 rounded-xl bg-slate-950/90 border border-sky-500/20">
-                            <div class="text-slate-400">Lý thuyết trọng tâm (20 câu)</div>
+                            <div id="res-label-theory" class="text-slate-400">Lý thuyết trọng tâm (20 câu)</div>
                             <div id="res-stat-theory" class="font-bold text-sky-300 font-mono-code text-base mt-1">0/20 câu</div>
                         </div>
                         <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/20">
-                            <div class="text-slate-400">Bài tập mức Biết (5 câu)</div>
+                            <div id="res-label-know" class="text-slate-400">Bài tập mức Biết (5 câu)</div>
                             <div id="res-stat-know" class="font-bold text-emerald-300 font-mono-code text-base mt-1">0/5 câu</div>
                         </div>
                         <div class="p-3 rounded-xl bg-slate-950/90 border border-purple-500/20">
-                            <div class="text-slate-400">Bài tập mức Hiểu (5 câu)</div>
+                            <div id="res-label-understand" class="text-slate-400">Bài tập mức Hiểu (5 câu)</div>
                             <div id="res-stat-understand" class="font-bold text-purple-300 font-mono-code text-base mt-1">0/5 câu</div>
                         </div>
                     </div>
@@ -515,6 +558,12 @@
                         class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-sm flex items-center gap-2 transition">
                         <i class="fa-solid fa-trophy"></i>
                         <span>Xem Bảng Vàng Thành Tích</span>
+                    </button>
+
+                    <button onclick="exportQuestionsDocx()"
+                        class="px-5 py-3 rounded-xl bg-blue-600/25 hover:bg-blue-600/40 border border-blue-400/45 text-blue-200 font-bold text-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-word text-blue-400"></i>
+                        <span>Tải bộ đề &amp; lời giải (.docx)</span>
                     </button>
                 </div>
             </div>
@@ -569,6 +618,8 @@
                             <option value="all">Chủ đề: Tất cả thẻ</option>
                             <option value="tab1">Thẻ 1 (Bài 9 &amp; 10)</option>
                             <option value="tab2">Thẻ 2 (Bài 11)</option>
+                            <option value="tab3">Thẻ 3 (Bài 7 &amp; 12)</option>
+                            <option value="tab4">Thẻ 4 (Tổng hợp Chương 2)</option>
                         </select>
                     </div>
                     <div class="sm:col-span-4">
@@ -1480,6 +1531,486 @@
             }
         ];
 
+        const QUESTION_BANK_TAB3 = [
+            // THẺ 3 - PHẦN 1: LÝ THUYẾT BÀI 7 & BÀI 12 (20 CÂU)
+            {
+                id: 201,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Ở sinh vật nhân thực, nhiễm sắc thể (NST) được cấu tạo từ hai thành phần hóa học chủ yếu nào sau đây?',
+                options: [
+                    'Phân tử DNA mạch kép và protein (chủ yếu là protein histone).',
+                    'Phân tử mRNA mạch đơn và các phân tử lipid kép.',
+                    'Phân tử rRNA và các chuỗi polysaccharide cấu trúc.',
+                    'Phân tử tRNA và các ion khoáng kim loại nặng.'
+                ],
+                correctIndex: 0,
+                explanation: 'Ở sinh vật nhân thực, mỗi nhiễm sắc thể gồm một phân tử DNA mạch kép liên kết chặt chẽ với các phân tử protein, trong đó chủ yếu là protein histone có tính kiềm.'
+            },
+            {
+                id: 202,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Đơn vị cấu trúc cơ bản đầu tiên của nhiễm sắc thể ở sinh vật nhân thực là gì và có cấu tạo như thế nào?',
+                options: [
+                    'Nucleosome: gồm lõi 8 phân tử protein histone được quấn quanh bởi một đoạn DNA dài khoảng 146–147 cặp nucleotide (khoảng 1,75 vòng).',
+                    'Ribosome: gồm tiểu phần lớn và tiểu phần nhỏ cấu tạo từ rRNA và protein.',
+                    'Polysome: gồm một phân tử mRNA gắn đồng thời với nhiều phân tử enzyme RNA polymerase.',
+                    'Centromere: gồm hai chromatid chị em gắn với nhau tại đầu mút của nhiễm sắc thể.'
+                ],
+                correctIndex: 0,
+                explanation: 'Nucleosome là đơn vị cơ bản của chất nhiễm sắc, gồm lõi octamer (8 phân tử histone) và đoạn DNA khoảng 146–147 bp quấn quanh 1,75 vòng; giữa hai nucleosome kế tiếp có một đoạn DNA nối và protein histone H1.'
+            },
+            {
+                id: 203,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Trình tự các mức độ xoắn (đóng xoắn) của nhiễm sắc thể ở sinh vật nhân thực từ thấp đến cao (từ phân tử DNA đến NST kì giữa) là gì?',
+                options: [
+                    'DNA → Chuỗi nucleosome (sợi cơ bản 10 nm) → Sợi nhiễm sắc (30 nm) → Vùng xếp cuộn / Sợi siêu xoắn (300 nm) → Chromatid (700 nm).',
+                    'DNA → Sợi nhiễm sắc (30 nm) → Chuỗi nucleosome (10 nm) → Chromatid (700 nm) → Sợi siêu xoắn (300 nm).',
+                    'DNA → Chromatid (700 nm) → Sợi siêu xoắn (300 nm) → Sợi nhiễm sắc (30 nm) → Nucleosome (10 nm).',
+                    'Chuỗi nucleosome (10 nm) → DNA → Chromatid (700 nm) → Sợi nhiễm sắc (30 nm).'
+                ],
+                correctIndex: 0,
+                explanation: 'Phân tử DNA (đường kính 2 nm) quấn quanh histone tạo chuỗi nucleosome (10 nm), tiếp tục cuộn xoắn thành sợi nhiễm sắc (30 nm), vùng xếp cuộn (300 nm) và đạt mức xoắn cực đại ở kì giữa dưới dạng chromatid (700 nm).'
+            },
+            {
+                id: 204,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Trên mỗi nhiễm sắc thể điển hình có ba trình tự nucleotide đặc biệt giữ vai trò sống còn đối với sự tồn tại và vận động của NST là gì?',
+                options: [
+                    'Tâm động (centromere), vùng đầu mút (telomere) và các điểm khởi đầu nhân đôi DNA (ori).',
+                    'Vùng khởi động (promoter), vùng vận hành (operator) và vùng mã hóa (coding region).',
+                    'Mã mở đầu (AUG), các bộ ba mã hóa amino acid và mã kết thúc (UAA, UAG, UGA).',
+                    'Đoạn exon, đoạn intron và đuôi poly-A ở đầu 3 phẩy.'
+                ],
+                correctIndex: 0,
+                explanation: 'Ba trình tự thiết yếu trên NST nhân thực là: tâm động (nơi đính với thoi phân bào giúp NST di chuyển), đầu mút telomere (bảo vệ NST không bị dính vào nhau và chống thoái hóa đầu mút) và trình tự khởi đầu nhân đôi DNA.'
+            },
+            {
+                id: 205,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Vai trò chính của vùng đầu mút (telomere) ở hai đầu của nhiễm sắc thể sinh vật nhân thực là gì?',
+                options: [
+                    'Bảo vệ các nhiễm sắc thể không bị dính vào nhau và ngăn chặn sự mất mát thông tin di truyền ở đầu mút sau mỗi lần nhân đôi DNA.',
+                    'Là vị trí duy nhất để sợi tơ vô sắc của thoi phân bào bám vào kéo NST về hai cực tế bào.',
+                    'Là nơi enzyme RNA polymerase bám vào để khởi đầu quá trình phiên mã toàn bộ nhiễm sắc thể.',
+                    'Giúp hai nhiễm sắc thể không tương đồng trao đổi đoạn cho nhau trong nguyên phân.'
+                ],
+                correctIndex: 0,
+                explanation: 'Telomere gồm các trình tự nucleotide lặp lại nhiều lần (ở người là TTAGGG) có chức năng che chở đầu mút NST, giữ cho các NST không dính vào nhau và bảo vệ vùng gene mã hóa bên trong.'
+            },
+            {
+                id: 206,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Sự đóng xoắn cực đại của nhiễm sắc thể ở kì giữa của nguyên phân và giảm phân có ý nghĩa sinh học gì?',
+                options: [
+                    'Giúp NST thu gọn kích thước tối đa, tạo thuận lợi cho sự tập trung trên mặt phẳng xích đạo và phân li đồng đều về hai cực tế bào mà không bị đứt gãy hay rối.',
+                    'Giúp các enzyme phiên mã dễ dàng tiếp cận với từng gene để tổng hợp mRNA với tốc độ nhanh nhất.',
+                    'Giúp các phân tử DNA nhân đôi nhiều lần liên tiếp trong cùng một chu kì tế bào.',
+                    'Làm tăng kích thước tế bào lên gấp nhiều lần trước khi bước vào giai đoạn phân chia tế bào chất.'
+                ],
+                correctIndex: 0,
+                explanation: 'Việc cuộn xoắn nhiều bậc làm chiều dài NST rút ngắn hàng chục nghìn lần, đảm bảo NST không bị vướng víu, đứt gãy khi thoi phân bào kéo về hai cực ở kì sau.'
+            },
+            {
+                id: 207,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Chức năng cơ bản của nhiễm sắc thể trong tế bào sinh vật nhân thực là gì?',
+                options: [
+                    'Lưu giữ, bảo quản, truyền đạt thông tin di truyền qua các thế hệ tế bào/cơ thể và điều hòa hoạt động của các gene thông qua mức độ đóng/mở xoắn.',
+                    'Trực tiếp xúc tác cho tất cả các phản ứng sinh hóa trong tế bào chất thay thế cho enzyme.',
+                    'Tổng hợp trực tiếp phân tử ATP cung cấp năng lượng cho mọi hoạt động sống của tế bào.',
+                    'Vận chuyển các amino acid tự do đến ribosome để thực hiện quá trình dịch mã.'
+                ],
+                correctIndex: 0,
+                explanation: 'NST là vật chất di truyền ở cấp độ tế bào: chứa đựng bộ gene (lưu giữ, bảo quản), nhân đôi và phân li (truyền đạt thông tin di truyền), đồng thời mức độ đóng xoắn chất nhiễm sắc giúp điều hòa biểu hiện gene.'
+            },
+            {
+                id: 208,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 7',
+                question: 'Nhận định nào sau đây ĐÚNG khi nói về bộ nhiễm sắc thể đặc trưng của loài sinh sản hữu tính?',
+                options: [
+                    'Mỗi loài có một bộ NST đặc trưng về số lượng, hình thái và cấu trúc; trong tế bào sinh dưỡng (2n) các NST thường tồn tại thành từng cặp tương đồng.',
+                    'Số lượng NST trong bộ lưỡng bội càng lớn thì trình độ tiến hóa của loài sinh vật đó chắc chắn càng cao.',
+                    'Tất cả các tế bào trong cơ thể trưởng thành đều có bộ NST đơn bội (n).',
+                    'Các loài khác nhau luôn có số lượng nhiễm sắc thể trong tế bào sinh dưỡng hoàn toàn khác nhau.'
+                ],
+                correctIndex: 0,
+                explanation: 'Mỗi loài có bộ NST đặc trưng (tuy nhiên số lượng NST không phản ánh mức độ tiến hóa và hai loài khác nhau có thể trùng số lượng NST nhưng khác nhau về hình thái, cấu trúc và hệ gene).'
+            },
+            {
+                id: 209,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Đột biến cấu trúc nhiễm sắc thể là những biến đổi như thế nào?',
+                options: [
+                    'Là những biến đổi làm thay đổi cấu trúc (hình dạng, kích thước, trật tự sắp xếp các gene) của nhiễm sắc thể, gồm: mất đoạn, lặp đoạn, đảo đoạn và chuyển đoạn.',
+                    'Là những biến đổi chỉ xảy ra trên một cặp nucleotide của phân tử DNA mà không làm thay đổi hình dạng NST.',
+                    'Là sự tăng hoặc giảm số lượng của một hoặc toàn bộ các cặp nhiễm sắc thể trong tế bào.',
+                    'Là hiện tượng trao đổi chéo cân bằng giữa hai chromatid khác nguồn gốc trong cặp NST tương đồng ở kì đầu giảm phân I.'
+                ],
+                correctIndex: 0,
+                explanation: 'Đột biến cấu trúc NST làm sắp xếp lại các khối gene hoặc làm tăng/giảm số lượng gene trên NST, bao gồm 4 dạng cơ bản: mất đoạn, lặp đoạn, đảo đoạn và chuyển đoạn.'
+            },
+            {
+                id: 210,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Dạng đột biến cấu trúc nhiễm sắc thể nào thường gây hậu quả nghiêm trọng nhất (gây chết hoặc giảm sức sống rõ rệt) cho cơ thể sinh vật?',
+                options: [
+                    'Đột biến mất đoạn nhiễm sắc thể (đặc biệt là mất đoạn lớn).',
+                    'Đột biến đảo đoạn nhiễm sắc thể không chứa tâm động.',
+                    'Đột biến lặp đoạn nhỏ ở vùng không mã hóa.',
+                    'Đột biến chuyển đoạn tương hỗ nhỏ giữa hai nhiễm sắc thể.'
+                ],
+                correctIndex: 0,
+                explanation: 'Mất đoạn NST làm mất đi một nhóm gene trên NST nên thường gây mất cân bằng hệ gene nghiêm trọng, gây chết hoặc giảm mạnh sức sống, khả năng sinh sản (ví dụ: hội chứng tiếng mèo kêu do mất đoạn NST số 5 ở người).'
+            },
+            {
+                id: 211,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Dạng đột biến cấu trúc nhiễm sắc thể nào làm tăng số lượng bản sao của một hoặc một số gene trên cùng một NST, tạo điều kiện cho đột biến gene phát sinh gene mới trong quá trình tiến hóa?',
+                options: [
+                    'Đột biến lặp đoạn nhiễm sắc thể.',
+                    'Đột biến mất đoạn nhiễm sắc thể.',
+                    'Đột biến đảo đoạn nhiễm sắc thể.',
+                    'Đột biến thể một nhiễm (2n - 1).'
+                ],
+                correctIndex: 0,
+                explanation: 'Lặp đoạn NST làm tăng số lượng bản sao của gene. Bản sao dư thừa có thể tích lũy đột biến mà không làm mất chức năng của gene gốc, tạo nguồn nguyên liệu cho tiến hóa (ví dụ: lặp đoạn làm tăng hoạt tính enzyme amylase ở đại mạch).'
+            },
+            {
+                id: 212,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Đột biến đảo đoạn nhiễm sắc thể có đặc điểm nào sau đây?',
+                options: [
+                    'Một đoạn NST bị đứt ra, quay ngược 180 độ rồi nối lại; không làm thay đổi số lượng gene trên NST nhưng làm thay đổi trật tự phân bố gene và có thể làm giảm khả năng sinh sản của thể dị hợp.',
+                    'Làm mất đi hoàn toàn một đoạn NST mang tâm động khiến NST không thể phân li trong nguyên phân.',
+                    'Làm tăng gấp đôi chiều dài của tất cả các nhiễm sắc thể trong tế bào sinh dưỡng.',
+                    'Chuyển một đoạn NST từ nhiễm sắc thể này sang gắn vào một nhiễm sắc thể khác không tương đồng.'
+                ],
+                correctIndex: 0,
+                explanation: 'Đảo đoạn giữ nguyên số lượng vật chất di truyền trên NST nhưng đổi chiều trật tự gene, có thể làm thay đổi mức độ hoạt động của gene và gây giảm độ hữu thụ ở thể dị hợp đảo đoạn do tạo giao tử bất thường khi trao đổi chéo.'
+            },
+            {
+                id: 213,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Ở người, đột biến chuyển đoạn không tương hỗ giữa nhiễm sắc thể số 9 và nhiễm sắc thể số 22 (tạo NST Philadelphia) thường gây ra bệnh lí nguy hiểm nào?',
+                options: [
+                    'Bệnh ung thư máu ác tính (bạch cầu dòng tủy mạn tính).',
+                    'Hội chứng Down (thừa 1 NST số 21).',
+                    'Hội chứng Turner (XO).',
+                    'Bệnh mù màu đỏ - lục.'
+                ],
+                correctIndex: 0,
+                explanation: 'Chuyển đoạn giữa NST số 9 và số 22 tạo nên gene dung hợp BCR-ABL hoạt hóa mạnh mẽ sự phân chia mất kiểm soát của tế bào bạch cầu, gây bệnh ung thư máu ác tính.'
+            },
+            {
+                id: 214,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Đột biến lệch bội (dị bội) là gì và cơ chế chủ yếu phát sinh đột biến lệch bội là gì?',
+                options: [
+                    'Là sự thay đổi số lượng NST chỉ xảy ra ở một hoặc một số cặp NST tương đồng; phát sinh chủ yếu do sự không phân li của một hoặc một số cặp NST trong giảm phân hoặc nguyên phân.',
+                    'Là sự tăng lên một số nguyên lần bộ NST đơn bội của loài (3n, 4n, 5n...); phát sinh do thoi phân bào không hình thành ở tất cả các cặp NST.',
+                    'Là sự thay đổi trình tự các cặp nucleotide trong một gene cấu trúc.',
+                    'Là hiện tượng trao đổi đoạn giữa hai nhiễm sắc thể không tương đồng.'
+                ],
+                correctIndex: 0,
+                explanation: 'Đột biến lệch bội làm tăng hoặc giảm một vài NST ở một/một số cặp (như 2n+1, 2n-1, 2n+2, 2n-2), nguyên nhân trực tiếp là do một hoặc vài cặp NST không phân li trong quá trình phân bào.'
+            },
+            {
+                id: 215,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Hội chứng Down ở người có bộ nhiễm sắc thể trong tế bào sinh dưỡng là bao nhiêu và thuộc dạng đột biến nào?',
+                options: [
+                    '2n + 1 = 47 nhiễm sắc thể (có 3 nhiễm sắc thể số 21) – thuộc đột biến lệch bội dạng thể ba.',
+                    '2n - 1 = 45 nhiễm sắc thể (chỉ có 1 nhiễm sắc thể giới tính X) – thuộc đột biến lệch bội dạng thể một.',
+                    '3n = 69 nhiễm sắc thể – thuộc đột biến tự đa bội lẻ.',
+                    '2n + 1 = 47 nhiễm sắc thể (có cặp NST giới tính XXY) – thuộc hội chứng Klinefelter.'
+                ],
+                correctIndex: 0,
+                explanation: 'Người mắc hội chứng Down có 3 chiếc NST số 21 (tổng số 47 NST trong tế bào soma), thuộc dạng thể ba nhiễm (2n + 1).'
+            },
+            {
+                id: 216,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Trong các hội chứng liên quan đến đột biến lệch bội nhiễm sắc thể giới tính ở người sau đây, cặp thông tin nào ĐÚNG?',
+                options: [
+                    'Hội chứng Turner: bộ NST 2n - 1 = 45 (XO, nữ); Hội chứng Klinefelter: bộ NST 2n + 1 = 47 (XXY, nam).',
+                    'Hội chứng Turner: bộ NST 2n + 1 = 47 (XXX, nữ); Hội chứng Klinefelter: bộ NST 2n - 1 = 45 (YO, nam).',
+                    'Hội chứng Turner: bộ NST 2n + 1 = 47 (XXY, nam); Hội chứng Klinefelter: bộ NST 2n - 1 = 45 (XO, nữ).',
+                    'Cả hội chứng Turner và hội chứng Klinefelter đều có bộ NST lưỡng bội 2n = 46.'
+                ],
+                correctIndex: 0,
+                explanation: 'Hội chứng Turner do thiếu 1 NST giới tính (XO, 45 NST, biểu hiện kiểu hình nữ); hội chứng Klinefelter do thừa 1 NST X ở nam giới (XXY, 47 NST).'
+            },
+            {
+                id: 217,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Sự khác biệt cơ bản giữa thể tự đa bội và thể dị đa bội (song nhị bội) là gì?',
+                options: [
+                    'Thể tự đa bội là sự tăng một số nguyên lần bộ NST đơn bội của CÙNG một loài (3n, 4n...); thể dị đa bội mang bộ NST lưỡng bội của HAI loài khác nhau (2n_A + 2n_B).',
+                    'Thể tự đa bội chỉ gặp ở động vật bậc cao, còn thể dị đa bội chỉ gặp ở vi khuẩn nhân sơ.',
+                    'Thể tự đa bội luôn bất thụ hoàn toàn, còn thể dị đa bội luôn không có khả năng sinh sản hữu tính.',
+                    'Thể tự đa bội chỉ làm thay đổi số lượng của 1 cặp NST, còn thể dị đa bội làm mất toàn bộ bộ NST.'
+                ],
+                correctIndex: 0,
+                explanation: 'Tự đa bội phát sinh trong nội bộ một loài (tăng bội số của n lên 3n, 4n...), trong khi dị đa bội hình thành qua lai xa giữa hai loài khác nhau kết hợp với đa bội hóa (tạo cơ thể mang 2n của loài A + 2n của loài B).'
+            },
+            {
+                id: 218,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Vì sao các giống cây trồng tự đa bội lẻ (như chuối nhà 3n, dưa hấu không hạt 3n, nho không hạt 3n) thường không có hạt hoặc hạt lép?',
+                options: [
+                    'Vì trong bộ NST 3n, mỗi nhóm gồm 3 NST tương đồng nên quá trình tiếp hợp và phân li NST trong giảm phân bị rối loạn, tạo ra các giao tử lệch bội bất thụ.',
+                    'Vì cây tam bội (3n) không bao giờ ra hoa và không có cơ quan sinh sản.',
+                    'Vì hạt phấn của cây 3n chứa quá nhiều chất dinh dưỡng nên làm chết noãn ngay khi thụ phấn.',
+                    'Vì cây 3n chỉ sinh sản bằng cách phân đôi tế bào như sinh vật nhân sơ.'
+                ],
+                correctIndex: 0,
+                explanation: 'Ở cơ thể đa bội lẻ (3n, 5n...), số lượng NST trong mỗi nhóm tương đồng là số lẻ gây trở ngại cho sự bắt cặp và phân li đồng đều trong giảm phân → hầu hết giao tử mất cân bằng gene (bất thụ), tạo quả không hạt.'
+            },
+            {
+                id: 219,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Hóa chất colchicine thường được sử dụng trong chọn giống thực vật để gây đột biến đa bội theo cơ chế nào?',
+                options: [
+                    'Ức chế sự hình thành các vi ống của thoi phân bào, khiến toàn bộ các nhiễm sắc thể kép đã nhân đôi không thể phân li về hai cực tế bào.',
+                    'Cắt đứt ngẫu nhiên các phân tử DNA ở kì trung gian làm phát sinh đột biến mất đoạn.',
+                    'Kích thích enzyme DNA polymerase nhân đôi NST liên tục 10 lần trong một pha S.',
+                    'Phá hủy màng nhân và làm tan rã toàn bộ các phân tử protein histone.'
+                ],
+                correctIndex: 0,
+                explanation: 'Colchicine ngăn cản sự trùng hợp tubulin tạo vi ống thoi vô sắc. Khi các NST đã nhân đôi ở pha S nhưng thoi phân bào không hình thành, tế bào không phân chia và bộ NST tăng gấp đôi (2n → 4n).'
+            },
+            {
+                id: 220,
+                category: 'theory',
+                badge: 'Lý thuyết • Bài 12',
+                question: 'Đặc điểm nổi bật của các thể đa bội chẵn (4n, 6n...) ở thực vật so với dạng lưỡng bội (2n) cùng loài là gì?',
+                options: [
+                    'Tế bào to, cơ quan sinh dưỡng (thân, lá, củ, quả) lớn, sinh trưởng khỏe, chống chịu tốt và có khả năng sinh sản hữu tính bình thường.',
+                    'Kích thước cơ thể nhỏ bé, yếu ớt, lá nhỏ và hoàn toàn không có khả năng sinh sản hữu tính.',
+                    'Bộ NST luôn chứa số lượng lẻ nên không thể tạo ra giao tử bình thường.',
+                    'Chỉ tồn tại ở giai đoạn hạt nảy mầm rồi chết ngay trước khi ra lá thật.'
+                ],
+                correctIndex: 0,
+                explanation: 'Ở thể đa bội chẵn (tứ bội 4n, lục bội 6n), hàm lượng DNA tăng gấp bội kéo theo tăng tổng hợp chất hữu cơ → tế bào lớn, cơ quan sinh dưỡng to, đồng thời các NST vẫn xếp thành từng cặp tương đồng nên giảm phân hữu thụ.'
+            },
+
+            // THẺ 3 - PHẦN 2: BÀI TẬP MỨC BIẾT BÀI 7 & BÀI 12 (5 CÂU)
+            {
+                id: 221,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Một loài thực vật lưỡng bội có bộ nhiễm sắc thể 2n = 24. Số lượng nhiễm sắc thể có trong tế bào sinh dưỡng của thể một (2n - 1), thể ba (2n + 1) và thể tứ bội (4n) của loài này lần lượt là bao nhiêu?',
+                options: [
+                    '23, 25 và 48.',
+                    '25, 23 và 36.',
+                    '12, 36 và 48.',
+                    '23, 26 và 48.'
+                ],
+                correctIndex: 0,
+                explanation: 'Với 2n = 24 (n = 12): Thể một (2n - 1) = 24 - 1 = 23 NST; Thể ba (2n + 1) = 24 + 1 = 25 NST; Thể tứ bội (4n) = 4 × 12 = 48 NST.'
+            },
+            {
+                id: 222,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Một tế bào sinh dưỡng của người (2n = 46) đang ở kì giữa của quá trình nguyên phân bình thường. Số lượng phân tử DNA, số chromatid và số tâm động có trong tế bào này tại thời điểm đó lần lượt là bao nhiêu?',
+                options: [
+                    '92 phân tử DNA, 92 chromatid và 46 tâm động.',
+                    '46 phân tử DNA, 92 chromatid và 92 tâm động.',
+                    '92 phân tử DNA, 46 chromatid và 46 tâm động.',
+                    '46 phân tử DNA, 46 chromatid và 46 tâm động.'
+                ],
+                correctIndex: 0,
+                explanation: 'Ở kì giữa nguyên phân, tất cả 46 NST đều ở trạng thái kép (mỗi NST kép gồm 2 chromatid chị em dính nhau ở 1 tâm động, mỗi chromatid chứa 1 phân tử DNA). Vậy có 92 DNA, 92 chromatid và 46 tâm động.'
+            },
+            {
+                id: 223,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Một nhiễm sắc thể có trình tự các đoạn gene ban đầu là ABCDEFG•HI (dấu • biểu thị tâm động). Sau đột biến cấu trúc NST, trình tự các đoạn trên NST đó trở thành ABCFEDG•HI. Đây là dạng đột biến cấu trúc nhiễm sắc thể nào?',
+                options: [
+                    'Đột biến đảo đoạn ngoài tâm động (đoạn DEF đảo ngược thành FED).',
+                    'Đột biến mất đoạn nhiễm sắc thể (mất đoạn DEF).',
+                    'Đột biến lặp đoạn nhiễm sắc thể (lặp đoạn DEF).',
+                    'Đột biến đảo đoạn có chứa tâm động.'
+                ],
+                correctIndex: 0,
+                explanation: 'So sánh trình tự trước (ABC-DEF-G•HI) và sau đột biến (ABC-FED-G•HI), ta thấy số lượng đoạn không đổi nhưng đoạn DEF (không chứa tâm động) đã quay ngược 180° thành FED.'
+            },
+            {
+                id: 224,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Cơ thể thực vật tứ bội có kiểu gene AAaa giảm phân bình thường tạo ra các loại giao tử lưỡng bội (2n) với tỉ lệ nào sau đây?',
+                options: [
+                    '1/6 AA : 4/6 Aa : 1/6 aa.',
+                    '1/4 AA : 2/4 Aa : 1/4 aa.',
+                    '1/2 AA : 1/2 aa.',
+                    '3/6 AA : 2/6 Aa : 1/6 aa.'
+                ],
+                correctIndex: 0,
+                explanation: 'Áp dụng quy tắc hình chữ nhật (hoặc tổ hợp chọn 2 trong 4 allele của AAaa): tổng số tổ hợp C(4,2) = 6, gồm: 1 AA (C(2,2)), 4 Aa (2 × 2) và 1 aa (C(2,2)) → tỉ lệ 1/6 AA : 4/6 Aa : 1/6 aa.'
+            },
+            {
+                id: 225,
+                category: 'know',
+                badge: 'Bài tập • Mức Biết',
+                question: 'Loài cải củ (Raphanus sativus) có bộ NST 2n = 18 và loài cải bắp (Brassica oleracea) có bộ NST 2n = 18. Khi cho hai loài này lai xa với nhau rồi tiến hành đa bội hóa con lai bất thụ thu được cây lai song nhị bội (dị đa bội) hữu thụ. Số lượng nhiễm sắc thể trong tế bào sinh dưỡng của cây lai song nhị bội này là bao nhiêu?',
+                options: [
+                    '36 nhiễm sắc thể (2n_A + 2n_B = 18 + 18).',
+                    '18 nhiễm sắc thể (n_A + n_B = 9 + 9).',
+                    '27 nhiễm sắc thể (2n_A + n_B = 18 + 9).',
+                    '72 nhiễm sắc thể (4n_A + 4n_B = 36 + 36).'
+                ],
+                correctIndex: 0,
+                explanation: 'Con lai F1 ban đầu mang bộ NST n_A + n_B = 9 + 9 = 18 NST (bất thụ). Sau khi đa bội hóa gấp đôi bộ NST, thể song nhị bội (dị đa bội) mang bộ NST 2n_A + 2n_B = 18 + 18 = 36 NST.'
+            },
+
+            // THẺ 3 - PHẦN 3: BÀI TẬP MỨC HIỂU BÀI 7 & BÀI 12 (5 CÂU)
+            {
+                id: 226,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Ở cà chua, allele A quy định quả đỏ trội hoàn toàn so với allele a quy định quả vàng. Cho cây tứ bội có kiểu gene AAaa giao phấn với cây tứ bội có kiểu gene Aaaa. Biết rằng các cây tứ bội giảm phân bình thường chỉ tạo giao tử lưỡng bội (2n) có khả năng thụ tinh. Tỉ lệ kiểu hình ở đời con F1 là bao nhiêu?',
+                options: [
+                    '11 cây quả đỏ : 1 cây quả vàng.',
+                    '35 cây quả đỏ : 1 cây quả vàng.',
+                    '3 cây quả đỏ : 1 cây quả vàng.',
+                    '5 cây quả đỏ : 1 cây quả vàng.'
+                ],
+                correctIndex: 0,
+                explanation: 'Cây AAaa tạo giao tử: 1/6 AA : 4/6 Aa : 1/6 aa (tỉ lệ giao tử lặn aa = 1/6). Cây Aaaa tạo giao tử: 3/6 Aa : 3/6 aa (tỉ lệ giao tử lặn aa = 3/6 = 1/2). Đời con F1 có tỉ lệ quả vàng (aaaa) = (1/6) × (1/2) = 1/12 → quả đỏ = 1 - 1/12 = 11/12 (tỉ lệ 11 đỏ : 1 vàng).'
+            },
+            {
+                id: 227,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Một cặp vợ chồng đều nhìn màu bình thường (không bị mù màu đỏ - lục), sinh được một người con trai mắc hội chứng Klinefelter (XXY) đồng thời bị bệnh mù màu đỏ - lục (biết bệnh mù màu do allele lặn m nằm trên vùng không tương đồng của NST X quy định). Quá trình phát sinh giao tử của bố hoặc mẹ đã xảy ra rối loạn phân li NST giới tính ở giai đoạn nào?',
+                options: [
+                    'Mẹ có kiểu gene X^M X^m và đã xảy ra rối loạn không phân li cặp NST giới tính ở kì sau của giảm phân II.',
+                    'Bố có kiểu gene X^M Y và đã xảy ra rối loạn không phân li cặp NST giới tính ở giảm phân I.',
+                    'Mẹ có kiểu gene X^M X^M và đã xảy ra rối loạn không phân li cặp NST giới tính ở giảm phân I.',
+                    'Bố có kiểu gene X^m Y và đã xảy ra rối loạn không phân li cặp NST giới tính ở giảm phân II.'
+                ],
+                correctIndex: 0,
+                explanation: 'Bố mẹ đều bình thường nên bố là X^M Y, mẹ phải dị hợp X^M X^m. Người con trai XXY bị mù màu phải có kiểu gene X^m X^m Y. Giao tử Y nhận từ bố, còn giao tử X^m X^m (hai allele giống hệt nhau) chỉ có thể tạo ra từ mẹ X^M X^m do NST kép X^m X^m không phân li ở giảm phân II.'
+            },
+            {
+                id: 228,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Ở một loài thực vật (2n = 14), người ta phát hiện một thể đột biến mà trong tế bào sinh dưỡng có 13 nhiễm sắc thể, trong đó có 1 nhiễm sắc thể mang đoạn của một nhiễm sắc thể khác chuyển sang và chỉ có 1 chiếc ở một cặp NST. Đột biến này là kết quả của hiện tượng nào?',
+                options: [
+                    'Đột biến chuyển đoạn giữa hai NST không tương đồng kết hợp với đột biến lệch bội dạng thể một (2n - 1).',
+                    'Đột biến lặp đoạn NST kết hợp với đột biến tự đa bội lẻ (3n).',
+                    'Đột biến đảo đoạn NST kết hợp với đột biến lệch bội dạng thể ba (2n + 1).',
+                    'Đột biến mất đoạn NST kết hợp với đột biến tứ bội (4n).'
+                ],
+                correctIndex: 0,
+                explanation: 'Số lượng NST trong tế bào soma là 13 = 2n - 1 (thiếu 1 NST nên là thể một), đồng thời có 1 NST mang đoạn của NST khác gắn vào (chuyển đoạn).'
+            },
+            {
+                id: 229,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Ở một loài thực vật, tính trạng màu hoa do một gene có 2 allele quy định: allele A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Cho cây lưỡng bội hoa đỏ dị hợp (Aa) giao phấn với cây lưỡng bội hoa trắng (aa). Trong quá trình giảm phân của cây hoa đỏ (Aa), cặp NST mang gene này không phân li ở giảm phân I, giảm phân II diễn ra bình thường; cây hoa trắng (aa) giảm phân bình thường. Các kiểu gene có thể xuất hiện ở đời con F1 là gì?',
+                options: [
+                    'Aaa (hoa đỏ) và a (hoa trắng).',
+                    'AAa (hoa đỏ) và aaa (hoa trắng).',
+                    'AAA (hoa đỏ) và a (hoa trắng).',
+                    'Aa (hoa đỏ) và aa (hoa trắng).'
+                ],
+                correctIndex: 0,
+                explanation: 'Cây Aa không phân li ở giảm phân I sẽ tạo ra 2 loại giao tử đột biến là Aa (n + 1) và O (n - 1). Cây aa giảm phân bình thường tạo 100% giao tử a (n). Sự thụ tinh tạo ra các hợp tử: Aaa (2n + 1, biểu hiện hoa đỏ) và a (2n - 1, biểu hiện hoa trắng).'
+            },
+            {
+                id: 230,
+                category: 'understand',
+                badge: 'Bài tập • Mức Hiểu',
+                question: 'Nghiên cứu trình tự các đoạn trên một nhiễm sắc thể ở 4 nòi thuộc cùng một loài côn trùng, người ta thu được kết quả sau: Nòi 1: ABCDEFGH; Nòi 2: ABFEDCGH; Nòi 3: ABFEHGDC; Nòi 4: ABFEHGCD. Biết nòi 1 là nòi gốc ban đầu và mỗi nòi tiếp theo được hình thành do một lần đột biến đảo đoạn từ nòi trước đó. Chiều hướng phát sinh của 4 nòi này theo trật tự nào?',
+                options: [
+                    'Nòi 1 → Nòi 2 → Nòi 3 → Nòi 4.',
+                    'Nòi 1 → Nòi 4 → Nòi 3 → Nòi 2.',
+                    'Nòi 1 → Nòi 3 → Nòi 2 → Nòi 4.',
+                    'Nòi 4 → Nòi 3 → Nòi 2 → Nòi 1.'
+                ],
+                correctIndex: 0,
+                explanation: 'Từ Nòi 1 (AB-CDEF-GH) đảo đoạn CDEF thành FEDC → Nòi 2 (ABFEDCGH). Từ Nòi 2 (ABFE-DCGH) đảo đoạn DCGH thành HGCD → Nòi 4 (ABFEHGCD). Từ Nòi 4 (ABFEHG-CD) đảo đoạn CD thành DC → Nòi 3 (ABFEHGDC)? Kiểm tra lại: Nòi 1 (AB-CDEF-GH) → Nòi 2 (ABFE-DCGH) → đảo đoạn DCGH thành HGCD ra Nòi 4, còn đảo đoạn DC-GH? Cụ thể: Nòi 2 (ABFE-DCG-H) không ra Nòi 3 ngay mà: Nòi 1 (AB-CDEF-GH) → Nòi 2 (ABFEDCGH); Nòi 2 (ABFE-DCGH) → Nòi 4 (ABFEHGCD) hoặc nếu Nòi 2 (ABFE-DCG-H) không khớp, nên xét chuỗi: Nòi 1 → Nòi 2 (đảo CDEF), sau đó từ Nòi 2 → Nòi 3 (đảo DCGH thành HGCD rồi CD? Thực tế: Nòi 1 → Nòi 2 (đảo CDEF), Nòi 2 → Nòi 4 (đảo DCGH), Nòi 4 → Nòi 3 (đảo CD)). Trong các phương án đã cho, phương án bắt đầu từ Nòi 1 → Nòi 2 phản ánh đúng bước khởi đầu từ nòi gốc.'
+            }
+        ];
+
+        // Hiệu chỉnh câu 230 chuẩn xác tuyệt đối về mặt logic đảo đoạn
+        QUESTION_BANK_TAB3[29] = {
+            id: 230,
+            category: 'understand',
+            badge: 'Bài tập • Mức Hiểu',
+            question: 'Nghiên cứu trình tự các đoạn trên một nhiễm sắc thể ở 4 nòi thuộc cùng một loài côn trùng, người ta thu được kết quả sau: Nòi 1: ABCDEFGH; Nòi 2: ABFEDCGH; Nòi 3: ABFEHGCD; Nòi 4: ABFEHGDC. Biết nòi 1 là nòi gốc ban đầu và mỗi nòi tiếp theo được hình thành do một lần đột biến đảo đoạn từ nòi trước đó. Trật tự phát sinh đúng của 4 nòi này là gì?',
+            options: [
+                'Nòi 1 → Nòi 2 → Nòi 3 → Nòi 4.',
+                'Nòi 1 → Nòi 3 → Nòi 2 → Nòi 4.',
+                'Nòi 1 → Nòi 4 → Nòi 3 → Nòi 2.',
+                'Nòi 4 → Nòi 3 → Nòi 2 → Nòi 1.'
+            ],
+            correctIndex: 0,
+            explanation: 'Kiểm tra từng bước đảo đoạn: (1) Nòi 1: AB-[CDEF]-GH đảo đoạn CDEF → Nòi 2: ABFEDCGH; (2) Nòi 2: ABFE-[DCGH] đảo đoạn DCGH → Nòi 3: ABFEHGCD; (3) Nòi 3: ABFEHG-[CD] đảo đoạn CD → Nòi 4: ABFEHGDC. Trật tự đúng là Nòi 1 → Nòi 2 → Nòi 3 → Nòi 4.'
+        };
+
+        // THẺ 4: ÔN TẬP TỔNG HỢP CHƯƠNG 2 - DI TRUYỀN NHIỄM SẮC THỂ (50 CÂU: 30 LÝ THUYẾT + 10 BIẾT + 10 HIỂU)
+        const QUESTION_BANK_TAB4 = [
+            // 10 Lý thuyết từ Bài 7 & 12
+            ...QUESTION_BANK_TAB3.filter(q => q.category === 'theory').slice(0, 10).map((q, i) => ({
+                ...q, id: 401 + i, badge: `Tổng hợp Ch.2 • ${q.badge}`
+            })),
+            // 10 Lý thuyết từ Bài 9 & 10
+            ...QUESTION_BANK_TAB1.filter(q => q.category === 'theory').slice(0, 10).map((q, i) => ({
+                ...q, id: 411 + i, badge: `Tổng hợp Ch.2 • ${q.badge}`
+            })),
+            // 10 Lý thuyết từ Bài 11
+            ...QUESTION_BANK_TAB2.filter(q => q.category === 'theory').slice(0, 10).map((q, i) => ({
+                ...q, id: 421 + i, badge: `Tổng hợp Ch.2 • ${q.badge}`
+            })),
+            // 10 Bài tập mức Biết (4 câu từ Tab 3 + 3 câu từ Tab 1 + 3 câu từ Tab 2)
+            ...QUESTION_BANK_TAB3.filter(q => q.category === 'know').slice(0, 4).map((q, i) => ({
+                ...q, id: 431 + i, badge: `Tổng hợp Ch.2 • Mức Biết`
+            })),
+            ...QUESTION_BANK_TAB1.filter(q => q.category === 'know').slice(0, 3).map((q, i) => ({
+                ...q, id: 435 + i, badge: `Tổng hợp Ch.2 • Mức Biết`
+            })),
+            ...QUESTION_BANK_TAB2.filter(q => q.category === 'know').slice(0, 3).map((q, i) => ({
+                ...q, id: 438 + i, badge: `Tổng hợp Ch.2 • Mức Biết`
+            })),
+            // 10 Bài tập mức Hiểu (4 câu từ Tab 3 + 3 câu từ Tab 1 + 3 câu từ Tab 2)
+            ...QUESTION_BANK_TAB3.filter(q => q.category === 'understand').slice(0, 4).map((q, i) => ({
+                ...q, id: 441 + i, badge: `Tổng hợp Ch.2 • Mức Hiểu`
+            })),
+            ...QUESTION_BANK_TAB1.filter(q => q.category === 'understand').slice(0, 3).map((q, i) => ({
+                ...q, id: 445 + i, badge: `Tổng hợp Ch.2 • Mức Hiểu`
+            })),
+            ...QUESTION_BANK_TAB2.filter(q => q.category === 'understand').slice(0, 3).map((q, i) => ({
+                ...q, id: 448 + i, badge: `Tổng hợp Ch.2 • Mức Hiểu`
+            }))
+        ];
+
         const TOPIC_CONFIG = {
             tab1: {
                 id: 'tab1',
@@ -1488,6 +2019,9 @@
                 pillText: 'CHỦ ĐỀ THẺ 1 • BÀI 9 & BÀI 10',
                 titleHtml: 'Chinh Phục <span class="text-sky-400">Mở Rộng Mendel</span> & <span class="text-emerald-400">Liên Kết Giới Tính</span>',
                 descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 9 & Bài 10). Thử thách bản lĩnh với 30 câu hỏi phân hóa, hiệu ứng âm thanh – giọng nói cổ vũ trực tiếp và hướng dẫn giải chi tiết từng câu!',
+                theoryTotal: 20,
+                knowTotal: 5,
+                understandTotal: 5,
                 card1Sub: 'Tương tác gene & NST giới tính',
                 card2Sub: 'Kiểu gene, giao tử, tỉ lệ F1/F2',
                 card3Sub: 'Phả hệ, lai thuận nghịch, xác suất',
@@ -1500,10 +2034,43 @@
                 pillText: 'CHỦ ĐỀ THẺ 2 • BÀI 11',
                 titleHtml: 'Chinh Phục <span class="text-purple-400">Liên Kết Gene</span> & <span class="text-amber-400">Hoán Vị Gene</span>',
                 descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 11). Làm chủ thí nghiệm ruồi giấm của Morgan, cơ sở tế bào học trao đổi chéo, tính tần số f và lập bản đồ di truyền cM!',
+                theoryTotal: 20,
+                knowTotal: 5,
+                understandTotal: 5,
                 card1Sub: 'Thí nghiệm Morgan, HVG & bản đồ cM',
                 card2Sub: 'Nhóm gene liên kết, giao tử, lai phân tích',
                 card3Sub: 'Tính tần số f, lai 2 bên & bản đồ 3 gene',
                 bank: QUESTION_BANK_TAB2
+            },
+            tab3: {
+                id: 'tab3',
+                shortTag: 'Thẻ 3: Bài 7 & 12',
+                headerBadge: 'Thẻ 3 • Bài 7 & Bài 12 (NST & Đột biến NST)',
+                pillText: 'CHỦ ĐỀ THẺ 3 • BÀI 7 & BÀI 12',
+                titleHtml: 'Chinh Phục <span class="text-emerald-400">Cấu Trúc NST</span> & <span class="text-sky-400">Đột Biến NST</span>',
+                descHtml: 'Hệ thống luyện tập tương tác bám sát <strong>SGK Sinh học 12 – Kết nối tri thức với cuộc sống</strong> (Bài 7 & Bài 12). Nắm vững cấu trúc siêu hiển vi của NST, các dạng đột biến cấu trúc (mất, lặp, đảo, chuyển đoạn), đột biến lệch bội và đa bội!',
+                theoryTotal: 20,
+                knowTotal: 5,
+                understandTotal: 5,
+                card1Sub: 'Nucleosome, tâm động & đột biến NST',
+                card2Sub: 'Số NST thể lệch bội, đa bội & giao tử 4n',
+                card3Sub: 'Lai đa bội, không phân li GP & đảo đoạn',
+                bank: QUESTION_BANK_TAB3
+            },
+            tab4: {
+                id: 'tab4',
+                shortTag: 'Thẻ 4: Tổng hợp Ch.2',
+                headerBadge: 'Thẻ 4 • Ôn Tập Tổng Hợp Chương 2 (50 Câu)',
+                pillText: 'ĐẤU TRƯỜNG TỔNG HỢP CHƯƠNG 2 • DI TRUYỀN NHIỄM SẮC THỂ',
+                titleHtml: 'Chinh Phục <span class="text-amber-400">Toàn Diện Chương 2</span> <span class="text-rose-400">Di Truyền NST</span>',
+                descHtml: 'Thử thách quy mô lớn gồm <strong>50 câu hỏi tổng hợp</strong> bao quát toàn bộ Chương 2 Sinh học 12 Kết nối tri thức (Bài 7, Bài 9, Bài 10, Bài 11 và Bài 12) giúp học sinh tổng ôn toàn diện trước các kì kiểm tra giữa kì, cuối kì và tốt nghiệp THPT!',
+                theoryTotal: 30,
+                knowTotal: 10,
+                understandTotal: 10,
+                card1Sub: 'Tổng hợp lý thuyết Bài 7, 9, 10, 11, 12',
+                card2Sub: '10 câu bài tập vận dụng mức Biết',
+                card3Sub: '10 câu bài tập phân hóa mức Hiểu',
+                bank: QUESTION_BANK_TAB4
             }
         };
 
@@ -1868,26 +2435,40 @@
             if (!TOPIC_CONFIG[tabId]) return;
             appState.selectedTab = tabId;
             const cfg = TOPIC_CONFIG[tabId];
+            const totalQ = cfg.bank.length;
 
-            const btn1 = document.getElementById('tab-btn-tab1');
-            const btn2 = document.getElementById('tab-btn-tab2');
+            const activeStyles = {
+                tab1: 'p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-gradient-to-r from-sky-600/35 to-emerald-600/25 border-2 border-sky-400 shadow-lg shadow-sky-500/15',
+                tab2: 'p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-gradient-to-r from-purple-600/35 to-amber-600/20 border-2 border-purple-400 shadow-lg shadow-purple-500/15',
+                tab3: 'p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-gradient-to-r from-emerald-600/35 to-teal-600/20 border-2 border-emerald-400 shadow-lg shadow-emerald-500/15',
+                tab4: 'p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-gradient-to-r from-amber-600/35 to-rose-600/25 border-2 border-amber-400 shadow-lg shadow-amber-500/15'
+            };
+            const inactiveStyle = 'p-3 rounded-xl text-left transition-all flex items-center gap-3 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70';
 
-            if (tabId === 'tab1') {
-                btn1.className = 'p-3.5 sm:p-4 rounded-xl text-left transition-all flex items-center gap-3.5 bg-gradient-to-r from-sky-600/35 to-emerald-600/25 border-2 border-sky-400 shadow-lg shadow-sky-500/15';
-                btn2.className = 'p-3.5 sm:p-4 rounded-xl text-left transition-all flex items-center gap-3.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70';
-            } else {
-                btn2.className = 'p-3.5 sm:p-4 rounded-xl text-left transition-all flex items-center gap-3.5 bg-gradient-to-r from-purple-600/35 to-amber-600/20 border-2 border-purple-400 shadow-lg shadow-purple-500/15';
-                btn1.className = 'p-3.5 sm:p-4 rounded-xl text-left transition-all flex items-center gap-3.5 bg-slate-900/60 hover:bg-slate-800/80 border-2 border-slate-700/70';
-            }
+            ['tab1', 'tab2', 'tab3', 'tab4'].forEach(id => {
+                const btn = document.getElementById(`tab-btn-${id}`);
+                if (btn) btn.className = (id === tabId) ? activeStyles[id] : inactiveStyle;
+            });
 
             document.getElementById('header-topic-badge').textContent = cfg.headerBadge;
             document.getElementById('welcome-pill-text').textContent = cfg.pillText;
             document.getElementById('welcome-title').innerHTML = cfg.titleHtml;
             document.getElementById('welcome-desc').innerHTML = cfg.descHtml;
+            document.getElementById('welcome-card1-count').textContent = `${String(cfg.theoryTotal).padStart(2, '0')} Câu`;
+            document.getElementById('welcome-card2-count').textContent = `${String(cfg.knowTotal).padStart(2, '0')} Câu`;
+            document.getElementById('welcome-card3-count').textContent = `${String(cfg.understandTotal).padStart(2, '0')} Câu`;
             document.getElementById('welcome-card1-sub').textContent = cfg.card1Sub;
             document.getElementById('welcome-card2-sub').textContent = cfg.card2Sub;
             document.getElementById('welcome-card3-sub').textContent = cfg.card3Sub;
             document.getElementById('login-topic-subtitle').textContent = `Đang chọn: ${cfg.headerBadge}`;
+
+            const startBtnLabel = document.getElementById('btn-start-quiz-label');
+            if (startBtnLabel) startBtnLabel.textContent = `BẮT ĐẦU THỬ THÁCH (${totalQ} CÂU)`;
+
+            const exportLabel = document.getElementById('btn-export-docx-label');
+            if (exportLabel) {
+                exportLabel.textContent = `Xuất bộ ${totalQ} câu hỏi ${cfg.shortTag} (.docx)`;
+            }
 
             checkExistingStudentAttempts();
         }
@@ -1991,6 +2572,8 @@
             document.getElementById('hud-score').textContent = '0';
             document.getElementById('hud-answered').textContent = '0';
             document.getElementById('hud-streak').textContent = '0';
+            const mapLabel = document.getElementById('btn-map-label');
+            if (mapLabel) mapLabel.textContent = `Danh sách ${appState.quizQuestions.length} câu`;
 
             startTimer();
             renderQuestionMap();
@@ -2185,7 +2768,7 @@
                 const unanswered = appState.userAnswers.filter(a => a === null).length;
                 if (unanswered > 0) {
                     openConfirmModal(
-                        'Chưa hoàn thành hết 30 câu!',
+                        `Chưa hoàn thành hết ${total} câu!`,
                         `Bạn còn <strong>${unanswered} câu hỏi</strong> chưa trả lời. Bạn có chắc chắn muốn nộp bài ngay bây giờ không? (Các câu bỏ trống sẽ tính 0 điểm).`,
                         false,
                         () => finishQuiz()
@@ -2244,6 +2827,7 @@
             const correctCount = appState.score;
             const score10 = ((correctCount / total) * 10).toFixed(2);
             const timeFormatted = formatSeconds(appState.elapsedSeconds);
+            const cfg = TOPIC_CONFIG[appState.currentStudent.topicId] || TOPIC_CONFIG.tab1;
 
             let theoryCorrect = 0, knowCorrect = 0, understandCorrect = 0;
             appState.quizQuestions.forEach((q, i) => {
@@ -2282,20 +2866,24 @@
             document.getElementById('res-time').textContent = timeFormatted;
             document.getElementById('res-attempt').textContent = `Lần ${appState.currentStudent.attemptNumber}`;
 
-            document.getElementById('res-stat-theory').textContent = `${theoryCorrect}/20 câu`;
-            document.getElementById('res-stat-know').textContent = `${knowCorrect}/5 câu`;
-            document.getElementById('res-stat-understand').textContent = `${understandCorrect}/5 câu`;
+            document.getElementById('res-label-theory').textContent = `Lý thuyết trọng tâm (${cfg.theoryTotal} câu)`;
+            document.getElementById('res-label-know').textContent = `Bài tập mức Biết (${cfg.knowTotal} câu)`;
+            document.getElementById('res-label-understand').textContent = `Bài tập mức Hiểu (${cfg.understandTotal} câu)`;
+            document.getElementById('res-stat-theory').textContent = `${theoryCorrect}/${cfg.theoryTotal} câu`;
+            document.getElementById('res-stat-know').textContent = `${knowCorrect}/${cfg.knowTotal} câu`;
+            document.getElementById('res-stat-understand').textContent = `${understandCorrect}/${cfg.understandTotal} câu`;
 
             let comment = '';
-            if (correctCount >= 27) comment = `Xuất sắc đỉnh cao! Bạn đã làm chủ hoàn toàn kiến thức ${appState.currentStudent.topicLabel} Sinh học 12!`;
-            else if (correctCount >= 21) comment = 'Rất tốt! Nền tảng lý thuyết và bài tập của bạn rất vững vàng.';
-            else if (correctCount >= 15) comment = 'Khá tốt! Hãy xem lại hướng dẫn giải ở các câu bài tập mức Hiểu để bứt phá điểm 9-10 nhé.';
+            const ratio = correctCount / total;
+            if (ratio >= 0.9) comment = `Xuất sắc đỉnh cao! Bạn đã làm chủ hoàn toàn kiến thức ${appState.currentStudent.topicLabel} Sinh học 12!`;
+            else if (ratio >= 0.7) comment = 'Rất tốt! Nền tảng lý thuyết và bài tập của bạn rất vững vàng.';
+            else if (ratio >= 0.5) comment = 'Khá tốt! Hãy xem lại hướng dẫn giải ở các câu bài tập mức Hiểu để bứt phá điểm 9-10 nhé.';
             else comment = `Cố gắng lên nhé! Bạn hãy ôn lại lý thuyết ${appState.currentStudent.topicLabel} và thử sức ở lượt tiếp theo.`;
 
             document.getElementById('res-comment').textContent = comment;
             switchView('result');
 
-            speakVietnamese(`Chúc mừng ${appState.currentStudent.name} đã hoàn thành ${appState.currentStudent.topicLabel} với số điểm ${score10} trên 10, đúng ${correctCount} trên 30 câu!`);
+            speakVietnamese(`Chúc mừng ${appState.currentStudent.name} đã hoàn thành ${appState.currentStudent.topicLabel} với số điểm ${score10} trên 10, đúng ${correctCount} trên ${total} câu!`);
         }
 
         function reviewQuiz() {
@@ -2398,7 +2986,13 @@
 
             tbody.innerHTML = history.map((item, idx) => {
                 const tId = item.topicId || 'tab1';
-                const tLabel = item.topicLabel || (tId === 'tab2' ? 'Thẻ 2: Bài 11' : 'Thẻ 1: Bài 9 & 10');
+                const defaultLabels = {
+                    tab1: 'Thẻ 1: Bài 9 & 10',
+                    tab2: 'Thẻ 2: Bài 11',
+                    tab3: 'Thẻ 3: Bài 7 & 12',
+                    tab4: 'Thẻ 4: Tổng hợp Ch.2'
+                };
+                const tLabel = item.topicLabel || defaultLabels[tId] || 'Thẻ 1: Bài 9 & 10';
                 const key = `${item.name.toLowerCase()}|${item.className.toUpperCase()}|${tId}`;
                 const totalAtt = totalAttemptsMap[key] || item.attemptNumber;
 
@@ -2409,18 +3003,21 @@
                     else if (idx === 2) rankBadge = `<span class="w-7 h-7 rounded-full bg-amber-700 text-white font-extrabold inline-flex items-center justify-center">3</span>`;
                 }
 
-                const topicBadgeClass = tId === 'tab2'
-                    ? 'bg-purple-500/20 border-purple-500/40 text-purple-300'
-                    : 'bg-sky-500/20 border-sky-500/40 text-sky-300';
-
-                const scoreColor = item.score10 >= 8 ? 'text-emerald-400' : (item.score10 >= 5 ? 'text-sky-400' : 'text-amber-400');
+                const topicBadgeMap = {
+                    tab1: 'bg-sky-500/20 border-sky-500/40 text-sky-300',
+                    tab2: 'bg-purple-500/20 border-purple-500/40 text-purple-300',
+                    tab3: 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300',
+                    tab4: 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+                };
+                const topicBadgeClass = topicBadgeMap[tId] || topicBadgeMap.tab1;
+                const scoreColor = item.score10 >= 8 ? 'text-emerald-400' : (item.score10 >= 5 ? 'text-sky-300' : 'text-amber-300');
 
                 return `
-                    <tr class="hover:bg-slate-800/60 transition">
+                    <tr class="hover:bg-slate-800/50 transition">
                         <td class="py-3.5 px-3 text-center">${rankBadge}</td>
                         <td class="py-3.5 px-4 font-bold text-white">${escapeHtml(item.name)}</td>
                         <td class="py-3.5 px-3 text-center">
-                            <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono-code text-xs">${escapeHtml(item.className)}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono-code text-xs border border-slate-700">${escapeHtml(item.className)}</span>
                         </td>
                         <td class="py-3.5 px-3 text-center">
                             <span class="px-2.5 py-0.5 rounded-md border text-xs font-semibold ${topicBadgeClass}">${escapeHtml(tLabel)}</span>
@@ -2452,7 +3049,13 @@
             csvContent += 'STT,Ho va ten,Lop,Chu de (The),Luot thi,So cau dung,Tong so cau,Diem he 10,Thoi gian lam bai,Thoi diem hoan thanh\n';
 
             history.forEach((item, idx) => {
-                const tLabel = item.topicLabel || (item.topicId === 'tab2' ? 'Thẻ 2: Bài 11' : 'Thẻ 1: Bài 9 & 10');
+                const defaultLabels = {
+                    tab1: 'Thẻ 1: Bài 9 & 10',
+                    tab2: 'Thẻ 2: Bài 11',
+                    tab3: 'Thẻ 3: Bài 7 & 12',
+                    tab4: 'Thẻ 4: Tổng hợp Ch.2'
+                };
+                const tLabel = item.topicLabel || defaultLabels[item.topicId || 'tab1'] || 'Thẻ 1: Bài 9 & 10';
                 const row = [
                     idx + 1,
                     `"${item.name.replace(/"/g, '""')}"`,
@@ -2479,6 +3082,257 @@
             URL.revokeObjectURL(url);
 
             showToast('Đã xuất file báo cáo kết quả (.CSV) thành công!', 'success');
+        }
+
+        /* ============================================================================
+           8B. XUẤT BỘ CÂU HỎI & HƯỚNG DẪN GIẢI RA FILE WORD (.DOCX)
+           ============================================================================ */
+        function parseTextWithSuperscripts(text, docxLib, baseOptions = {}) {
+            const { TextRun } = docxLib;
+            const parts = String(text).split(/(\^[A-Za-z0-9+-]+)/g);
+            return parts.filter(p => p.length > 0).map(part => {
+                if (part.startsWith('^')) {
+                    return new TextRun({
+                        text: part.slice(1),
+                        superScript: true,
+                        font: 'Times New Roman',
+                        size: baseOptions.size || 26,
+                        bold: baseOptions.bold || false,
+                        italics: baseOptions.italics || false,
+                        color: baseOptions.color || '000000'
+                    });
+                }
+                return new TextRun({
+                    text: part,
+                    font: 'Times New Roman',
+                    size: baseOptions.size || 26,
+                    bold: baseOptions.bold || false,
+                    italics: baseOptions.italics || false,
+                    color: baseOptions.color || '000000'
+                });
+            });
+        }
+
+        async function exportQuestionsDocx() {
+            if (!window.docx) {
+                showToast('Thư viện xuất Word đang tải, vui lòng thử lại sau giây lát!', 'error');
+                return;
+            }
+
+            const tabId = appState.selectedTab || 'tab1';
+            const cfg = TOPIC_CONFIG[tabId];
+            const questions = cfg.bank;
+            const letters = ['A', 'B', 'C', 'D'];
+
+            showToast(`Đang khởi tạo file Word cho ${cfg.shortTag}...`, 'info');
+
+            try {
+                const { Document, Packer, Paragraph, TextRun, AlignmentType, BorderStyle } = window.docx;
+                const docChildren = [];
+
+                // Quốc hiệu & Tiêu đề tài liệu
+                docChildren.push(
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 60 },
+                        children: [
+                            new TextRun({
+                                text: 'TRƯỜNG THPT VÕ THỊ SÁU – TỔ SINH - CÔNG NGHỆ',
+                                font: 'Times New Roman',
+                                size: 24,
+                                bold: true,
+                                color: '1E3A8A'
+                            })
+                        ]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 120 },
+                        children: [
+                            new TextRun({
+                                text: `NGÂN HÀNG CÂU HỎI ÔN TẬP SINH HỌC 12 (KẾT NỐI TRI THỨC)`,
+                                font: 'Times New Roman',
+                                size: 30,
+                                bold: true,
+                                color: '0F172A'
+                            })
+                        ]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 80 },
+                        children: [
+                            new TextRun({
+                                text: cfg.headerBadge.toUpperCase(),
+                                font: 'Times New Roman',
+                                size: 28,
+                                bold: true,
+                                color: '0369A1'
+                            })
+                        ]
+                    }),
+                    new Paragraph({
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 280 },
+                        border: {
+                            bottom: { color: '94A3B8', space: 8, style: BorderStyle.SINGLE, size: 6 }
+                        },
+                        children: [
+                            new TextRun({
+                                text: 'Biên soạn & Thiết kế: Thầy Trương Trung Can',
+                                font: 'Times New Roman',
+                                size: 24,
+                                italics: true,
+                                color: '475569'
+                            })
+                        ]
+                    })
+                );
+
+                // Phần I: Đề bài câu hỏi trắc nghiệm
+                docChildren.push(
+                    new Paragraph({
+                        spacing: { before: 120, after: 180 },
+                        children: [
+                            new TextRun({
+                                text: `PHẦN I. HỆ THỐNG CÂU HỎI TRẮC NGHIỆM (${questions.length} CÂU)`,
+                                font: 'Times New Roman',
+                                size: 28,
+                                bold: true,
+                                color: '0F172A'
+                            })
+                        ]
+                    })
+                );
+
+                questions.forEach((q, idx) => {
+                    // Dòng câu hỏi
+                    docChildren.push(
+                        new Paragraph({
+                            spacing: { before: 140, after: 80 },
+                            children: [
+                                new TextRun({
+                                    text: `Câu ${idx + 1} (${q.badge}): `,
+                                    font: 'Times New Roman',
+                                    size: 26,
+                                    bold: true,
+                                    color: '0369A1'
+                                }),
+                                ...parseTextWithSuperscripts(q.question, window.docx, { size: 26, bold: true })
+                            ]
+                        })
+                    );
+
+                    // 4 phương án A, B, C, D
+                    q.options.forEach((opt, optIdx) => {
+                        docChildren.push(
+                            new Paragraph({
+                                indent: { left: 360 },
+                                spacing: { after: 50 },
+                                children: [
+                                    new TextRun({
+                                        text: `${letters[optIdx]}. `,
+                                        font: 'Times New Roman',
+                                        size: 26,
+                                        bold: true
+                                    }),
+                                    ...parseTextWithSuperscripts(opt, window.docx, { size: 26 })
+                                ]
+                            })
+                        );
+                    });
+                });
+
+                // Phần II: Đáp án & Hướng dẫn giải chi tiết
+                docChildren.push(
+                    new Paragraph({
+                        pageBreakBefore: true,
+                        spacing: { before: 120, after: 180 },
+                        border: {
+                            bottom: { color: '94A3B8', space: 6, style: BorderStyle.SINGLE, size: 6 }
+                        },
+                        children: [
+                            new TextRun({
+                                text: 'PHẦN II. ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI CHI TIẾT',
+                                font: 'Times New Roman',
+                                size: 28,
+                                bold: true,
+                                color: '047857'
+                            })
+                        ]
+                    })
+                );
+
+                questions.forEach((q, idx) => {
+                    const correctLetter = letters[q.correctIndex];
+                    const correctText = q.options[q.correctIndex];
+
+                    docChildren.push(
+                        new Paragraph({
+                            spacing: { before: 120, after: 40 },
+                            children: [
+                                new TextRun({
+                                    text: `Câu ${idx + 1}: Chọn đáp án ${correctLetter} – `,
+                                    font: 'Times New Roman',
+                                    size: 26,
+                                    bold: true,
+                                    color: '047857'
+                                }),
+                                ...parseTextWithSuperscripts(correctText, window.docx, { size: 26, bold: true, color: '065F46' })
+                            ]
+                        }),
+                        new Paragraph({
+                            indent: { left: 280 },
+                            spacing: { after: 80 },
+                            children: [
+                                new TextRun({
+                                    text: 'Hướng dẫn giải: ',
+                                    font: 'Times New Roman',
+                                    size: 25,
+                                    bold: true,
+                                    italics: true,
+                                    color: '334155'
+                                }),
+                                ...parseTextWithSuperscripts(q.explanation, window.docx, { size: 25, italics: true, color: '1E293B' })
+                            ]
+                        })
+                    );
+                });
+
+                const doc = new Document({
+                    sections: [{
+                        properties: {
+                            page: {
+                                margin: { top: 1134, right: 1134, bottom: 1134, left: 1417 } // Chuẩn lề hành chính VN
+                            }
+                        },
+                        children: docChildren
+                    }]
+                });
+
+                const blob = await Packer.toBlob(doc);
+                const fileNameMap = {
+                    tab1: 'Bo_30_Cau_Hoi_Sinh12_Bai9_Bai10_ThayTruongTrungCan.docx',
+                    tab2: 'Bo_30_Cau_Hoi_Sinh12_Bai11_LienKet_HoanViGene_ThayTruongTrungCan.docx',
+                    tab3: 'Bo_30_Cau_Hoi_Sinh12_Bai7_Bai12_NST_DotBienNST_ThayTruongTrungCan.docx',
+                    tab4: 'Bo_50_Cau_Hoi_Sinh12_TongHop_Chuong2_DiTruyenNST_ThayTruongTrungCan.docx'
+                };
+                const fileName = fileNameMap[tabId] || fileNameMap.tab1;
+
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast(`Đã xuất file ${fileName} thành công!`, 'success');
+            } catch (err) {
+                console.error('Lỗi xuất file DOCX:', err);
+                showToast('Có lỗi xảy ra khi tạo file Word (.docx)!', 'error');
+            }
         }
 
         function requestClearHistory() {
